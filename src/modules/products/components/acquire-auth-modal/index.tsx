@@ -1,0 +1,278 @@
+"use client"
+
+import React, { useState, useEffect } from "react"
+import { X, Lock, ShieldCheck } from "lucide-react"
+import { login, signup } from "@lib/data/customer"
+import { AccountField, FormMessage, PrimaryButton } from "@modules/account/components/account-ui"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+
+type AcquireAuthModalProps = {
+  isOpen: boolean
+  onClose: () => void
+  onSuccess: () => Promise<void>
+  watchTitle: string
+  countryCode: string
+  productHandle: string
+}
+
+export default function AcquireAuthModal({
+  isOpen,
+  onClose,
+  onSuccess,
+  watchTitle,
+  countryCode: _countryCode,
+  productHandle,
+}: AcquireAuthModalProps) {
+  const [view, setView] = useState<"login" | "register">("login")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose()
+    }
+    if (isOpen) {
+      document.body.style.overflow = "hidden"
+      window.addEventListener("keydown", handleKeyDown)
+    }
+    return () => {
+      document.body.style.overflow = "unset"
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isOpen, onClose])
+
+  if (!isOpen) return null
+
+  const handleLoginSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setErrorMessage(null)
+    setSuccessMessage(null)
+
+    const formData = new FormData(e.currentTarget)
+    try {
+      const result = await login(null, formData)
+      if (result?.state === "error") {
+        setErrorMessage(result.error)
+        setIsSubmitting(false)
+      } else if (result?.state === "verification_required") {
+        setSuccessMessage(`A verification link was sent to ${result.email}. Please verify your email.`)
+        setIsSubmitting(false)
+      } else if (result?.state === "success") {
+        setSuccessMessage("Authentication successful. Adding timepiece to your bag…")
+        await onSuccess()
+      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "An unexpected error occurred during sign in.")
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleRegisterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setErrorMessage(null)
+    setSuccessMessage(null)
+
+    const formData = new FormData(e.currentTarget)
+    try {
+      const result = await signup(null, formData)
+      if (result?.state === "error") {
+        setErrorMessage(result.error)
+        setIsSubmitting(false)
+      }
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "An unexpected error occurred during registration.")
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+      <div
+        className="relative w-full max-w-md bg-background border border-border shadow-2xl p-6 md:p-8 my-8 transition-all"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close modal"
+          className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <X className="size-5" />
+        </button>
+
+        {/* Modal Header */}
+        <div className="border-b border-border pb-5 mb-6 text-center">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-paper border border-border mb-3">
+            <Lock className="size-5 text-foreground stroke-[1.5]" />
+          </div>
+          <p className="eyebrow text-[10px] text-signal font-bold uppercase tracking-[0.2em]">
+            Client Authentication Required
+          </p>
+          <h2 className="font-display text-2xl mt-1 text-foreground">
+            {view === "login" ? "Sign in to Acquire" : "Create Client Account"}
+          </h2>
+          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            To reserve <span className="font-semibold text-foreground">&quot;{watchTitle}&quot;</span> and ensure insured delivery across Pakistan, please sign in to your client account.
+          </p>
+        </div>
+
+        {/* View Switcher Tabs */}
+        <div className="flex border border-border mb-6">
+          <button
+            type="button"
+            onClick={() => {
+              setView("login")
+              setErrorMessage(null)
+              setSuccessMessage(null)
+            }}
+            className={`flex-1 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
+              view === "login"
+                ? "bg-foreground text-background"
+                : "bg-paper text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setView("register")
+              setErrorMessage(null)
+              setSuccessMessage(null)
+            }}
+            className={`flex-1 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
+              view === "register"
+                ? "bg-foreground text-background"
+                : "bg-paper text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Register
+          </button>
+        </div>
+
+        {/* Messages */}
+        {errorMessage && (
+          <div className="mb-4">
+            <FormMessage tone="error">{errorMessage}</FormMessage>
+          </div>
+        )}
+        {successMessage && (
+          <div className="mb-4">
+            <FormMessage tone="success">{successMessage}</FormMessage>
+          </div>
+        )}
+
+        {/* Form Body */}
+        {view === "login" ? (
+          <form onSubmit={handleLoginSubmit} className="space-y-4">
+            <AccountField
+              label="Email Address"
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              placeholder="client@dialcalibre.com"
+            />
+
+            <div>
+              <AccountField
+                label="Password"
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                required
+                placeholder="••••••••"
+              />
+              <div className="mt-2 text-right">
+                <LocalizedClientLink
+                  href="/forgot-password"
+                  className="text-[11px] text-muted-foreground hover:text-foreground underline"
+                >
+                  Forgot password?
+                </LocalizedClientLink>
+              </div>
+            </div>
+
+            <PrimaryButton
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full mt-2"
+            >
+              {isSubmitting ? "Authenticating…" : "Sign In & Acquire"}
+            </PrimaryButton>
+          </form>
+        ) : (
+          <form onSubmit={handleRegisterSubmit} className="space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <AccountField
+                label="First Name"
+                type="text"
+                name="first_name"
+                required
+                placeholder="Usama"
+              />
+              <AccountField
+                label="Last Name"
+                type="text"
+                name="last_name"
+                required
+                placeholder="Khan"
+              />
+            </div>
+
+            <AccountField
+              label="Email Address"
+              type="email"
+              name="email"
+              required
+              placeholder="client@dialcalibre.com"
+            />
+
+            <AccountField
+              label="Phone Number"
+              type="tel"
+              name="phone"
+              required
+              placeholder="+92 300 1234567"
+            />
+
+            <AccountField
+              label="Password (min. 6 characters)"
+              type="password"
+              name="password"
+              required
+              minLength={6}
+              placeholder="••••••••"
+            />
+
+            <PrimaryButton
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full mt-2"
+            >
+              {isSubmitting ? "Creating Account…" : "Register & Acquire"}
+            </PrimaryButton>
+          </form>
+        )}
+
+        {/* Modal Footer */}
+        <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="size-4 text-signal" />
+            <span>Secure 256-bit encryption</span>
+          </div>
+          <LocalizedClientLink
+            href={`/account?redirect=/products/${productHandle}`}
+            className="hover:text-foreground underline"
+          >
+            Full Account Page →
+          </LocalizedClientLink>
+        </div>
+      </div>
+    </div>
+  )
+}

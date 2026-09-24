@@ -1,0 +1,111 @@
+import { Suspense } from "react"
+import Image from "next/image"
+
+import { listLocales } from "@lib/data/locales"
+import { getLocale } from "@lib/data/locale-actions"
+import { listRegions } from "@lib/data/regions"
+import { StoreRegion } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import CartButton from "@modules/layout/components/cart-button"
+import SideMenu from "@modules/layout/components/side-menu"
+import HeaderNavLinks from "@modules/layout/components/header-nav-links"
+import NavSearch from "@modules/layout/components/nav-search"
+import WishlistHeaderLink from "@modules/layout/components/wishlist-header-link"
+import { STATIC_NAVBAR_COLLECTIONS } from "@lib/constants/maison-collections"
+import { User, ShoppingBag } from "lucide-react"
+
+export default async function Nav() {
+  const [regions, locales, currentLocale] = await Promise.all([
+    listRegions().then((regions: StoreRegion[]) => regions),
+    listLocales(),
+    getLocale(),
+  ])
+
+  const navbarCollections = STATIC_NAVBAR_COLLECTIONS
+
+  return (
+    <div className="relative z-[120]">
+      {/* Announcement Bar - Pakistan Only (Scrolls away) */}
+      <div className="bg-neutral-950 text-neutral-300 border-b border-neutral-800 py-2">
+        <div className="container-dc flex items-center justify-center text-[11px] font-medium tracking-[0.18em] uppercase text-center">
+          <span>AUTHENTICATED TIMEPIECES · INSURED DELIVERY ACROSS PAKISTAN</span>
+        </div>
+      </div>
+
+      {/* TOP / MAIN HEADER ROW: Logo, Nav Links & Header Utility Row */}
+      <header className="sticky top-0 relative z-[120] border-b border-border bg-background transition-shadow duration-300">
+        <div className="container-dc flex items-center justify-between gap-4 py-1.5 lg:py-2">
+          {/* Left Section: Mobile Drawer Trigger + Logo */}
+          <div className="flex items-center gap-4 shrink-0">
+            {/* Mobile Drawer Trigger (Mobile Only) */}
+            <div className="flex items-center lg:hidden">
+              <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
+            </div>
+
+            {/* Logo / Wordmark */}
+            <LocalizedClientLink
+              href="/"
+              className="flex shrink-0 items-center justify-center -my-3 md:-my-5 lg:-my-6"
+              data-testid="nav-store-link"
+            >
+              <Image
+                src="/images/logo/logo.jpeg"
+                alt="Dial Calibre"
+                width={180}
+                height={144}
+                priority
+                className="h-24 w-auto object-contain md:h-32 lg:h-36 mix-blend-multiply"
+              />
+            </LocalizedClientLink>
+          </div>
+
+          {/* Center Section: Navigation Links Centered */}
+          <div className="hidden lg:flex flex-1 items-center justify-center px-2 xl:px-6 self-stretch">
+            <HeaderNavLinks collectionItems={navbarCollections} />
+          </div>
+
+          {/* Right Section: Header Utility Actions (Wishlist | My Account | Search Box | Bag) */}
+          <div className="flex flex-col items-end gap-2.5 shrink-0">
+            {/* Top Sub-Row: Wishlist & My Account */}
+            <div className="flex items-center gap-5 text-[12px] md:text-[13px] font-medium text-foreground">
+              {/* Wishlist */}
+              <WishlistHeaderLink />
+
+              {/* My Account */}
+              <LocalizedClientLink
+                href="/account"
+                className="flex items-center gap-1.5 text-foreground hover:text-black transition-colors"
+                data-testid="nav-account-link"
+                aria-label="My Account"
+              >
+                <User className="size-3.5 stroke-[1.8] text-foreground" />
+                <span className="font-sans font-medium text-foreground">My Account</span>
+              </LocalizedClientLink>
+            </div>
+
+            {/* Bottom Sub-Row: Search Input Box + Bag Button */}
+            <div className="flex items-center gap-3">
+              {/* Search Bar (Interactive client component with localized route search) */}
+              <NavSearch />
+
+              {/* Bag / Cart Button */}
+              <Suspense
+                fallback={
+                  <LocalizedClientLink
+                    className="flex items-center justify-center p-1 text-foreground"
+                    href="/cart"
+                    data-testid="nav-cart-link"
+                  >
+                    <ShoppingBag className="size-6 stroke-[1.4] text-foreground" />
+                  </LocalizedClientLink>
+                }
+              >
+                <CartButton />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  )
+}

@@ -1,0 +1,50 @@
+import { NextRequest, NextResponse } from "next/server"
+
+/**
+ * Middleware to route and handle region selection (/pk).
+ */
+export async function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname.includes(".")) {
+    return NextResponse.next()
+  }
+
+  const cacheIdCookie = request.cookies.get("_medusa_cache_id")
+  const cacheId = cacheIdCookie?.value || crypto.randomUUID()
+
+  const firstPathSegment = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
+
+  // If URL starts with non-pk region (e.g. /de, /dk), redirect to /pk
+  if (firstPathSegment && firstPathSegment.length === 2 && firstPathSegment !== "pk") {
+    const restPath = request.nextUrl.pathname.substring(3)
+    const queryString = request.nextUrl.search || ""
+    return NextResponse.redirect(
+      `${request.nextUrl.origin}/pk${restPath}${queryString}`,
+      307
+    )
+  }
+
+  if (firstPathSegment === "pk") {
+    if (!cacheIdCookie) {
+      const response = NextResponse.next()
+      response.cookies.set("_medusa_cache_id", cacheId, {
+        maxAge: 60 * 60 * 24,
+      })
+      return response
+    }
+    return NextResponse.next()
+  }
+
+  // If root URL / hit, redirect to /pk
+  const redirectPath =
+    request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname
+  const queryString = request.nextUrl.search || ""
+  const redirectUrl = `${request.nextUrl.origin}/pk${redirectPath}${queryString}`
+
+  return NextResponse.redirect(redirectUrl, 307)
+}
+
+export const config = {
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|images|assets|png|svg|jpg|jpeg|gif|webp).*)",
+  ],
+}
