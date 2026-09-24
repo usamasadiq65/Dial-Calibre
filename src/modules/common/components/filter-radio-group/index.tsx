@@ -1,3 +1,5 @@
+"use client"
+
 import { Label, RadioGroup, clx } from "@modules/common/components/ui"
 
 type FilterRadioGroupProps = {

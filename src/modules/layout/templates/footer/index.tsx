@@ -1,7 +1,4 @@
-"use client"
-
 import Image from "next/image"
-import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -104,8 +101,6 @@ function LinkList({ links }: { links: FooterLink[] }) {
 }
 
 export default function Footer() {
-  const [open, setOpen] = useState<string | null>(null)
-
   return (
     <footer className="border-t border-border bg-background">
       <div className="container-dc py-14 md:py-20">
@@ -182,28 +177,19 @@ export default function Footer() {
             {/* Mobile accordions */}
             <div className="divide-y divide-border border-y border-border md:hidden">
               {COLUMNS.map((col) => {
-                const isOpen = open === col.title
                 return (
-                  <div key={col.title}>
-                    <button
-                      type="button"
-                      onClick={() => setOpen(isOpen ? null : col.title)}
-                      aria-expanded={isOpen}
-                      className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 text-left"
-                    >
+                  <details key={col.title} className="group">
+                    <summary className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                       <span className="eyebrow truncate font-sans text-[10px]">{col.title}</span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-black transition-transform ${isOpen ? "rotate-180" : ""
-                          }`}
+                        className="h-4 w-4 shrink-0 text-black transition-transform group-open:rotate-180"
                         strokeWidth={1.5}
                       />
-                    </button>
-                    {isOpen && (
-                      <div className="pb-5">
-                        <LinkList links={col.links} />
-                      </div>
-                    )}
-                  </div>
+                    </summary>
+                    <div className="pb-5">
+                      <LinkList links={col.links} />
+                    </div>
+                  </details>
                 )
               })}
             </div>
