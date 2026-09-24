@@ -1,6 +1,93 @@
 import Image from "next/image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { ArrowRight, Truck, ShieldCheck, Headphones, Banknote } from "lucide-react"
+
+const ArrowRightIcon = ({ className }: { className?: string; strokeWidth?: number }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+)
+
+const TruckIcon = ({ className }: { className?: string; strokeWidth?: number; "aria-hidden"?: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+    <path d="M15 18H9" />
+    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+    <circle cx="17" cy="18" r="2" />
+    <circle cx="7" cy="18" r="2" />
+  </svg>
+)
+
+const ShieldCheckIcon = ({ className }: { className?: string; strokeWidth?: number; "aria-hidden"?: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+)
+
+const HeadphonesIcon = ({ className }: { className?: string; strokeWidth?: number; "aria-hidden"?: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+  </svg>
+)
+
+const BanknoteIcon = ({ className }: { className?: string; strokeWidth?: number; "aria-hidden"?: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <rect width="20" height="12" x="2" y="6" rx="2" />
+    <circle cx="12" cy="12" r="2" />
+    <path d="M6 12h.01M18 12h.01" />
+  </svg>
+)
 
 const watchmaker = "/assets/editorial-watchmaker.jpg"
 const promoSport = "/assets/promo-sport.jpg"
@@ -84,7 +171,7 @@ export function EditorialSplit() {
               className="mt-9 inline-flex items-center gap-3 border border-background/50 bg-background/5 px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-background transition-all duration-300 hover:bg-background hover:text-ink"
             >
               Book an appointment
-              <ArrowRight className="size-4" strokeWidth={1.5} />
+              <ArrowRightIcon className="size-4" />
             </LocalizedClientLink>
           </div>
         </div>
@@ -132,9 +219,8 @@ export function PromoPair() {
               <p className="mt-2 max-w-sm text-sm text-background/75">{p.copy}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm">
                 Explore
-                <ArrowRight
+                <ArrowRightIcon
                   className="size-4 transition-transform duration-500 group-hover:translate-x-1.5"
-                  strokeWidth={1.5}
                 />
               </span>
             </div>
@@ -147,22 +233,22 @@ export function PromoPair() {
 
 const TRUST_FEATURES = [
   {
-    icon: Truck,
+    icon: TruckIcon,
     title: "FAST DELIVERY",
     description: "Fast delivery & nationwide shipping across Pakistan",
   },
   {
-    icon: ShieldCheck,
+    icon: ShieldCheckIcon,
     title: "100% AUTHENTIC",
     description: "Curated luxury timepieces with verified inspection",
   },
   {
-    icon: Headphones,
+    icon: HeadphonesIcon,
     title: "24/7 SUPPORT",
     description: "Dedicated customer support via call & WhatsApp",
   },
   {
-    icon: Banknote,
+    icon: BanknoteIcon,
     title: "CASH ON DELIVERY",
     description: "Cash on delivery available · Online payments coming soon",
   },

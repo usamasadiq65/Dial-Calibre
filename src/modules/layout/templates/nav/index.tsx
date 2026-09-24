@@ -12,7 +12,41 @@ import HeaderNavLinks from "@modules/layout/components/header-nav-links"
 import NavSearch from "@modules/layout/components/nav-search"
 import WishlistHeaderLink from "@modules/layout/components/wishlist-header-link"
 import { STATIC_NAVBAR_COLLECTIONS } from "@lib/constants/maison-collections"
-import { User, ShoppingBag } from "lucide-react"
+
+const UserIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+)
+
+const ShoppingBagIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <path d="M3 6h18" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+)
 
 export default async function Nav() {
   const [regions, locales, currentLocale] = await Promise.all([
@@ -78,7 +112,7 @@ export default async function Nav() {
                 data-testid="nav-account-link"
                 aria-label="My Account"
               >
-                <User className="size-3.5 stroke-[1.8] text-foreground" />
+                <UserIcon className="size-3.5 stroke-[1.8] text-foreground" />
                 <span className="font-sans font-medium text-foreground">My Account</span>
               </LocalizedClientLink>
             </div>
@@ -96,7 +130,7 @@ export default async function Nav() {
                     href="/cart"
                     data-testid="nav-cart-link"
                   >
-                    <ShoppingBag className="size-6 stroke-[1.4] text-foreground" />
+                    <ShoppingBagIcon className="size-6 stroke-[1.4] text-foreground" />
                   </LocalizedClientLink>
                 }
               >

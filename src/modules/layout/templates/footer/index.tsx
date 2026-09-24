@@ -1,6 +1,21 @@
 import Image from "next/image"
-import { ChevronDown } from "lucide-react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+
+const ChevronDownIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
 
 type IconProps = { className?: string }
 
@@ -181,9 +196,8 @@ export default function Footer() {
                   <details key={col.title} className="group">
                     <summary className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                       <span className="eyebrow truncate font-sans text-[10px]">{col.title}</span>
-                      <ChevronDown
+                      <ChevronDownIcon
                         className="h-4 w-4 shrink-0 text-black transition-transform group-open:rotate-180"
-                        strokeWidth={1.5}
                       />
                     </summary>
                     <div className="pb-5">
