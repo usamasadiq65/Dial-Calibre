@@ -89,9 +89,9 @@ export default function AcquireAuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
       <div
-        className="relative w-full max-w-md bg-background border border-border shadow-2xl p-6 md:p-8 my-8 transition-all"
+        className="relative w-full max-w-lg bg-background border border-border shadow-2xl p-5 sm:p-6 my-auto transition-all max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -99,29 +99,29 @@ export default function AcquireAuthModal({
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute top-3.5 right-3.5 p-1.5 text-muted-foreground hover:text-foreground transition-colors"
         >
-          <X className="size-5" />
+          <X className="size-4 sm:size-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="border-b border-border pb-5 mb-6 text-center">
-          <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-paper border border-border mb-3">
-            <Lock className="size-5 text-foreground stroke-[1.5]" />
+        <div className="border-b border-border pb-3.5 mb-4 text-center">
+          <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-paper border border-border mb-2">
+            <Lock className="size-4 text-foreground stroke-[1.5]" />
           </div>
-          <p className="eyebrow text-[10px] text-signal font-bold uppercase tracking-[0.2em]">
+          <p className="eyebrow text-[9.5px] text-signal font-bold uppercase tracking-[0.2em]">
             Client Authentication Required
           </p>
-          <h2 className="font-display text-2xl mt-1 text-foreground">
+          <h2 className="font-display text-xl sm:text-2xl mt-0.5 text-foreground">
             {view === "login" ? "Sign in to Acquire" : "Create Client Account"}
           </h2>
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+          <p className="mt-1 text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
             To reserve <span className="font-semibold text-foreground">&quot;{watchTitle}&quot;</span> and ensure insured delivery across Pakistan, please sign in to your client account.
           </p>
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex border border-border mb-6">
+        <div className="flex border border-border mb-4">
           <button
             type="button"
             onClick={() => {
@@ -129,7 +129,7 @@ export default function AcquireAuthModal({
               setErrorMessage(null)
               setSuccessMessage(null)
             }}
-            className={`flex-1 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
+            className={`flex-1 py-2 text-[10.5px] font-bold uppercase tracking-[0.16em] transition-colors ${
               view === "login"
                 ? "bg-foreground text-background"
                 : "bg-paper text-muted-foreground hover:text-foreground"
@@ -144,7 +144,7 @@ export default function AcquireAuthModal({
               setErrorMessage(null)
               setSuccessMessage(null)
             }}
-            className={`flex-1 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors ${
+            className={`flex-1 py-2 text-[10.5px] font-bold uppercase tracking-[0.16em] transition-colors ${
               view === "register"
                 ? "bg-foreground text-background"
                 : "bg-paper text-muted-foreground hover:text-foreground"
@@ -156,19 +156,19 @@ export default function AcquireAuthModal({
 
         {/* Messages */}
         {errorMessage && (
-          <div className="mb-4">
+          <div className="mb-3">
             <FormMessage tone="error">{errorMessage}</FormMessage>
           </div>
         )}
         {successMessage && (
-          <div className="mb-4">
+          <div className="mb-3">
             <FormMessage tone="success">{successMessage}</FormMessage>
           </div>
         )}
 
         {/* Form Body */}
         {view === "login" ? (
-          <form onSubmit={handleLoginSubmit} className="space-y-4">
+          <form onSubmit={handleLoginSubmit} className="space-y-3">
             <AccountField
               label="Email Address"
               type="email"
@@ -187,7 +187,7 @@ export default function AcquireAuthModal({
                 required
                 placeholder="••••••••"
               />
-              <div className="mt-2 text-right">
+              <div className="mt-1.5 text-right">
                 <LocalizedClientLink
                   href="/forgot-password"
                   className="text-[11px] text-muted-foreground hover:text-foreground underline"
@@ -200,13 +200,13 @@ export default function AcquireAuthModal({
             <PrimaryButton
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2"
+              className="w-full mt-1"
             >
               {isSubmitting ? "Authenticating…" : "Sign In & Acquire"}
             </PrimaryButton>
           </form>
         ) : (
-          <form onSubmit={handleRegisterSubmit} className="space-y-4">
+          <form onSubmit={handleRegisterSubmit} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <AccountField
                 label="First Name"
@@ -224,21 +224,23 @@ export default function AcquireAuthModal({
               />
             </div>
 
-            <AccountField
-              label="Email Address"
-              type="email"
-              name="email"
-              required
-              placeholder="client@dialcalibre.com"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <AccountField
+                label="Email Address"
+                type="email"
+                name="email"
+                required
+                placeholder="client@dialcalibre.com"
+              />
 
-            <AccountField
-              label="Phone Number"
-              type="tel"
-              name="phone"
-              required
-              placeholder="+92 300 1234567"
-            />
+              <AccountField
+                label="Phone Number"
+                type="tel"
+                name="phone"
+                required
+                placeholder="+92 300 1234567"
+              />
+            </div>
 
             <AccountField
               label="Password (min. 6 characters)"
@@ -252,7 +254,7 @@ export default function AcquireAuthModal({
             <PrimaryButton
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2"
+              className="w-full mt-1"
             >
               {isSubmitting ? "Creating Account…" : "Register & Acquire"}
             </PrimaryButton>
@@ -260,7 +262,7 @@ export default function AcquireAuthModal({
         )}
 
         {/* Modal Footer */}
-        <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
+        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="size-4 text-signal" />
             <span>Secure 256-bit encryption</span>
