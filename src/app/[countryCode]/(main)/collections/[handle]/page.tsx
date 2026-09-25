@@ -2,7 +2,9 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { getCollectionByHandle, listCollections } from "@lib/data/collections"
+import { getCategoryByHandle } from "@lib/data/categories"
 import { listRegions } from "@lib/data/regions"
+import { MAISON_COLLECTIONS } from "@lib/constants/maison-collections"
 import { StoreCollection, StoreRegion } from "@medusajs/types"
 import CollectionTemplate from "@modules/collections/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -26,10 +28,6 @@ export async function generateStaticParams() {
     fields: "*products",
   })
 
-  if (!collections) {
-    return []
-  }
-
   const countryCodes = await listRegions().then(
     (regions: StoreRegion[]) =>
       regions
@@ -38,9 +36,10 @@ export async function generateStaticParams() {
         .filter(Boolean) as string[]
   )
 
-  const collectionHandles = collections.map(
-    (collection: StoreCollection) => collection.handle
-  )
+  const collectionHandles = [
+    ...(collections || []).map((collection: StoreCollection) => collection.handle),
+    ...MAISON_COLLECTIONS.map((m) => m.handle),
+  ].filter(Boolean)
 
   const staticParams = countryCodes
     ?.map((countryCode: string) =>
@@ -51,17 +50,10 @@ export async function generateStaticParams() {
     )
     .flat()
 
-    collectionHandles.push(
-      ...MAISON_COLLECTIONS.map((m) => m.handle)
-    )
+  return staticParams || []
+}
 
-    return staticParams
-  }
-
-  import { getCategoryByHandle } from "@lib/data/categories"
-  import { MAISON_COLLECTIONS } from "@lib/constants/maison-collections"
-
-  async function resolveCollectionOrCategory(rawHandle: string) {
+async function resolveCollectionOrCategory(rawHandle: string) {
     const maisonDef = MAISON_COLLECTIONS.find(
       (m) => m.handle === rawHandle || m.id === rawHandle
     )
