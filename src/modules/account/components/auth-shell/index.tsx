@@ -84,17 +84,6 @@ export function AuthShell({
 
         <main className="flex flex-1 items-center px-5 py-8 md:px-10 lg:px-16">
           <div className="mx-auto w-full max-w-md">
-            <div className="mb-6 flex justify-start">
-              <LocalizedClientLink href="/" className="inline-block">
-                <Image
-                  src="/images/logo/logo.jpeg"
-                  alt="Dial Calibre"
-                  width={160}
-                  height={56}
-                  className="h-14 w-auto object-contain"
-                />
-              </LocalizedClientLink>
-            </div>
             <p className="eyebrow text-black text-xs uppercase tracking-[0.18em] font-bold">{eyebrow}</p>
             <h1 className="mt-2 font-sans text-[32px] md:text-[42px] font-bold tracking-tight text-black leading-[1.1]">{title}</h1>
             <p className="lede mt-3 text-[14px] font-medium text-black leading-relaxed">{intro}</p>
