@@ -24,7 +24,7 @@ export function AuthShell({
   aside,
 }: AuthShellProps) {
   return (
-    <div className="fixed inset-0 z-50 bg-background overflow-hidden lg:grid lg:grid-cols-[1.05fr_1fr]">
+    <div className="fixed inset-0 z-[150] bg-background overflow-hidden lg:grid lg:grid-cols-[1.05fr_1fr]">
       {/* Left Editorial Panel (Desktop) */}
       <div className="relative hidden lg:block h-full">
         <Image
@@ -65,7 +65,7 @@ export function AuthShell({
 
       {/* Right Column: Form Container */}
       <div className="flex h-full flex-col bg-background text-foreground overflow-y-auto no-scrollbar">
-        <header className="border-b border-border lg:border-b-0 shrink-0">
+        <header className="border-b border-border shrink-0 bg-background">
           <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-10">
             <LocalizedClientLink href="/" className="flex shrink-0 items-center">
               <Image
@@ -82,7 +82,7 @@ export function AuthShell({
           </div>
         </header>
 
-        <main className="flex-1 px-5 pt-8 pb-14 md:px-10 lg:px-16 flex flex-col justify-center">
+        <main className="flex-1 px-5 py-10 md:px-10 lg:px-16 flex flex-col justify-start sm:justify-center">
           <div className="mx-auto w-full max-w-md my-auto">
             <p className="eyebrow text-black text-xs uppercase tracking-[0.18em] font-bold">{eyebrow}</p>
             <h1 className="mt-2 font-sans text-[30px] md:text-[38px] font-bold tracking-tight text-black leading-[1.1]">{title}</h1>
