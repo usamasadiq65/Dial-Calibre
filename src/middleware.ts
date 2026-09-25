@@ -34,9 +34,20 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // If root URL / hit, redirect to /pk
-  const redirectPath =
-    request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname
+  // If root URL / hit, internally rewrite to /pk so browser URL stays at /
+  if (request.nextUrl.pathname === "/") {
+    const rewriteUrl = new URL(`/pk${request.nextUrl.search || ""}`, request.url)
+    const response = NextResponse.rewrite(rewriteUrl)
+    if (!cacheIdCookie) {
+      response.cookies.set("_medusa_cache_id", cacheId, {
+        maxAge: 60 * 60 * 24,
+      })
+    }
+    return response
+  }
+
+  // If other paths hit without region prefix, redirect to /pk
+  const redirectPath = request.nextUrl.pathname
   const queryString = request.nextUrl.search || ""
   const redirectUrl = `${request.nextUrl.origin}/pk${redirectPath}${queryString}`
 
