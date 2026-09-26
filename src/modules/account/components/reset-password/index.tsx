@@ -94,6 +94,7 @@ export default function ResetPasswordForm() {
       ) : (
         <form action={formAction} onSubmit={handleSubmit} className="space-y-6" data-testid="reset-password-form">
           <input type="hidden" name="token" value={token} />
+          <input type="hidden" name="email" value={searchParams.get("email") || ""} />
           {(localError || result?.error) && (
             <FormMessage tone="error">{localError || result?.error}</FormMessage>
           )}

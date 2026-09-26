@@ -279,13 +279,7 @@ async function completeLogin(
 
   if (!customerExists) {
     const pending = await getPendingCustomer()
-
-    if (!pending) {
-      return {
-        state: "error",
-        error: "Account not found. Please create an account to get started.",
-      }
-    }
+    const customerData = pending?.email?.toLowerCase() === email.toLowerCase() ? pending : { email }
 
     const verified = await isEmailVerified(email)
     if (!verified) {
@@ -301,9 +295,9 @@ async function completeLogin(
       await sdk.store.customer.create(
         {
           email,
-          first_name: pending?.first_name,
-          last_name: pending?.last_name,
-          phone: pending?.phone,
+          first_name: customerData?.first_name || "",
+          last_name: customerData?.last_name || "",
+          phone: customerData?.phone || "",
         },
         {},
         { authorization: `Bearer ${token}` }
@@ -317,7 +311,9 @@ async function completeLogin(
       return { state: "error", error: await parseSignupError(error) }
     }
 
-    await removePendingCustomer()
+    if (pending?.email?.toLowerCase() === email.toLowerCase()) {
+      await removePendingCustomer()
+    }
   }
 
   await setAuthToken(token)
@@ -426,6 +422,7 @@ export async function resetPasswordWithToken(
 ): Promise<{ success: boolean; error?: string }> {
   const password = formData.get("password") as string
   const token = formData.get("token") as string
+  const email = formData.get("email") as string
 
   if (!password || password.trim().length < 6) {
     return { success: false, error: "Password must be at least 6 characters." }
@@ -434,6 +431,9 @@ export async function resetPasswordWithToken(
   try {
     if (token) {
       await sdk.auth.updateProvider("customer", "emailpass", { password }, token)
+      if (email) {
+        await setEmailVerified(email)
+      }
     }
     return { success: true }
   } catch (error) {
