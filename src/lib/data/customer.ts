@@ -375,10 +375,12 @@ export async function requestPasswordReset(
   _currentState: unknown,
   formData: FormData
 ): Promise<{ success: boolean; email?: string; error?: string }> {
-  const email = formData.get("email") as string
-  if (!email || !email.includes("@")) {
+  const rawEmail = formData.get("email") as string
+  if (!rawEmail || !rawEmail.includes("@")) {
     return { success: false, error: "Please enter a valid email address." }
   }
+
+  const email = rawEmail.trim().toLowerCase()
 
   const clientIp = await getAuthClientIp()
   const rateLimit = checkPasswordResetRate(clientIp, email)
@@ -386,6 +388,29 @@ export async function requestPasswordReset(
     return { success: false, error: rateLimit.message }
   }
 
+  // Attempt 1: Call direct custom endpoint for synchronous token generation & Resend dispatch
+  try {
+    const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "https://dial-calibre-backend.vercel.app"
+    const publishableKey = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
+    
+    const response = await fetch(`${backendUrl}/store/custom/password-reset`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-publishable-api-key": publishableKey,
+      },
+      body: JSON.stringify({ email }),
+      cache: "no-store",
+    })
+
+    if (response.ok) {
+      return { success: true, email }
+    }
+  } catch (err) {
+    console.warn("[requestPasswordReset] Direct endpoint attempt exception:", err)
+  }
+
+  // Attempt 2: Standard Medusa auth resetPassword call
   try {
     await sdk.auth.resetPassword("customer", "emailpass", { identifier: email })
   } catch (error) {
