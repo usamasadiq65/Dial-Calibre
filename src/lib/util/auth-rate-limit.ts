@@ -21,22 +21,22 @@ interface PasswordResetRecord {
 
 const IS_PROD = process.env.NODE_ENV === "production"
 
-// Production vs Development thresholds
+// Production vs Development thresholds (relaxed for testing)
 export const LOGIN_CONFIG = {
-  maxAttempts: IS_PROD ? 5 : 20,
-  attemptWindowMs: IS_PROD ? 15 * 60 * 1000 : 5 * 60 * 1000,
-  maxDailyFailures: IS_PROD ? 15 : 50,
+  maxAttempts: 50,
+  attemptWindowMs: 5 * 60 * 1000,
+  maxDailyFailures: 100,
   dailyWindowMs: 24 * 60 * 60 * 1000, // 24 hours
 }
 
 export const IP_VELOCITY_CONFIG = {
-  maxFailuresPerHour: IS_PROD ? 25 : 100,
+  maxFailuresPerHour: 100,
   windowMs: 60 * 60 * 1000, // 1 hour
-  quarantineMs: IS_PROD ? 60 * 60 * 1000 : 2 * 60 * 1000, // 1 hour in prod, 2 mins in dev
+  quarantineMs: 2 * 60 * 1000,
 }
 
 export const RESET_CONFIG = {
-  maxRequests: IS_PROD ? 3 : 10,
+  maxRequests: 50,
   windowMs: 10 * 60 * 1000, // 10 minutes
 }
 

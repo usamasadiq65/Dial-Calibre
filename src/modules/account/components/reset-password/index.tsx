@@ -17,6 +17,11 @@ export default function ResetPasswordForm() {
   const [localError, setLocalError] = useState<string | null>(null)
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (!token) {
+      e.preventDefault()
+      setLocalError("Invalid or missing password reset token. Please request a new reset link.")
+      return
+    }
     if (password.trim().length < 6) {
       e.preventDefault()
       setLocalError("Your password must be at least 6 characters.")
@@ -52,7 +57,21 @@ export default function ResetPasswordForm() {
         </p>
       }
     >
-      {result?.success ? (
+      {!token ? (
+        <div className="space-y-6">
+          <FormMessage tone="error">
+            No valid reset token was found in the URL. Password reset links are unique single-use tokens sent directly to your registered email.
+          </FormMessage>
+          <div className="pt-2">
+            <LocalizedClientLink
+              href="/forgot-password"
+              className="inline-flex items-center justify-center bg-foreground px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-background transition hover:bg-signal font-medium"
+            >
+              Request Password Reset
+            </LocalizedClientLink>
+          </div>
+        </div>
+      ) : result?.success ? (
         <div className="space-y-8" data-testid="reset-password-done">
           <div className="flex items-start gap-4 border border-foreground bg-paper/60 px-5 py-5">
             <span className="grid size-10 shrink-0 place-items-center border border-foreground bg-foreground text-background">

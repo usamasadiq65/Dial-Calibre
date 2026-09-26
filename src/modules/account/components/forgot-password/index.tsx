@@ -34,7 +34,7 @@ export default function ForgotPasswordForm() {
       }
     >
       {result?.success ? (
-        <div className="space-y-8" data-testid="forgot-password-sent">
+        <div className="space-y-6" data-testid="forgot-password-sent">
           <div className="flex items-start gap-4 border border-foreground bg-paper/60 px-5 py-5">
             <span className="grid size-10 shrink-0 place-items-center border border-foreground bg-foreground text-background">
               <MailCheck className="size-4" strokeWidth={1.5} />
@@ -42,16 +42,18 @@ export default function ForgotPasswordForm() {
             <div className="min-w-0">
               <p className="text-sm font-medium">Reset link sent</p>
               <p className="mt-1.5 break-words text-xs leading-relaxed text-muted-foreground">
-                If an account exists for {result.email || resetEmail}, a reset link is on its way. Follow it to choose a new password.
+                If an account exists for <strong>{result.email || resetEmail}</strong>, a secure one-time password reset link has been dispatched to your inbox. Please open the link in your email to choose a new password.
               </p>
             </div>
           </div>
-          <LocalizedClientLink
-            href="/reset-password"
-            className="inline-flex items-center justify-center bg-foreground px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-background transition hover:bg-signal font-medium"
-          >
-            I have my reset link
-          </LocalizedClientLink>
+          <div className="pt-2">
+            <LocalizedClientLink
+              href="/account"
+              className="inline-flex items-center justify-center bg-foreground px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-background transition hover:bg-signal font-medium"
+            >
+              Return to sign in
+            </LocalizedClientLink>
+          </div>
         </div>
       ) : (
         <form action={formAction} className="space-y-6" data-testid="forgot-password-form">

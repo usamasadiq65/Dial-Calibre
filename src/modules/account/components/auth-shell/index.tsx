@@ -37,14 +37,8 @@ export function AuthShell({
         />
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white xl:p-16">
-          <LocalizedClientLink href="/" className="inline-block">
-            <Image
-              src="/images/logo/logo.jpeg"
-              alt="Dial Calibre"
-              width={140}
-              height={40}
-              className="h-10 w-auto object-contain brightness-0 invert"
-            />
+          <LocalizedClientLink href="/" className="inline-block font-display text-xl font-bold tracking-[0.2em] uppercase text-white">
+            Dial Calibre
           </LocalizedClientLink>
           <div>
             <p className="eyebrow text-[10px] uppercase tracking-[0.2em] text-white/70 font-medium">{aside.heading}</p>
@@ -67,14 +61,8 @@ export function AuthShell({
       <div className="flex h-full flex-col bg-background text-foreground overflow-y-auto no-scrollbar">
         <header className="border-b border-border shrink-0 bg-background">
           <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-10">
-            <LocalizedClientLink href="/" className="flex shrink-0 items-center">
-              <Image
-                src="/images/logo/logo.jpeg"
-                alt="Dial Calibre"
-                width={140}
-                height={40}
-                className="h-10 w-auto object-contain"
-              />
+            <LocalizedClientLink href="/" className="font-display text-lg font-bold tracking-[0.18em] uppercase text-black hover:text-signal transition-colors">
+              Dial Calibre
             </LocalizedClientLink>
             <LocalizedClientLink href="/" className="link-underline text-xs uppercase tracking-[0.16em] font-semibold text-black hover:text-signal">
               Return to site
