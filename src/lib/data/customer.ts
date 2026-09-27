@@ -35,19 +35,44 @@ export type CustomerAuthState =
   | { state: "success" }
   | null
 
-// Requests a verification email for the given customer. The request must be
-// authenticated with a token tied to the auth identity (the token returned by
-// register or by a login that requires verification).
-async function requestVerificationEmail(email: string, token: string) {
-  await sdk.auth.verification.request(
-    {
-      entity_id: email,
-      entity_type: "email",
-    },
-    {
-      authorization: `Bearer ${token}`,
+// Requests a verification email for the given customer using the direct synchronous endpoint.
+async function requestVerificationEmail(
+  email: string,
+  token?: string
+): Promise<{ success: boolean; error?: string }> {
+  const backendUrl =
+    process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL || "https://dial-calibre-backend.vercel.app"
+  const publishableKey = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || ""
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "x-publishable-api-key": publishableKey,
+  }
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`
+  }
+
+  try {
+    const response = await fetch(`${backendUrl}/store/custom/verification-request`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ email }),
+      cache: "no-store",
+    })
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}))
+      const errorMsg =
+        data.message || `Failed to dispatch verification email (HTTP ${response.status})`
+      return { success: false, error: errorMsg }
     }
-  )
+
+    return { success: true }
+  } catch (err) {
+    const errorMsg =
+      err instanceof Error ? err.message : "Network error requesting verification email"
+    return { success: false, error: errorMsg }
+  }
 }
 
 export const retrieveCustomer = cache(
@@ -180,11 +205,13 @@ export async function signup(
       .catch(() => null)) as string
   }
 
-  if (token && typeof token === "string") {
-    try {
-      await requestVerificationEmail(customerForm.email, token)
-    } catch (err) {
-      console.error("[signup] Failed to request verification email:", err)
+  const emailRes = await requestVerificationEmail(customerForm.email, token || undefined)
+  if (!emailRes.success) {
+    return {
+      state: "error",
+      error:
+        emailRes.error ||
+        "Account created, but failed to send verification email. Please try again or contact support.",
     }
   }
 
