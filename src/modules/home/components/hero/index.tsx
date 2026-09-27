@@ -106,15 +106,17 @@ const Hero = () => {
           {SLIDES.map((slide, i) => (
             <div key={i} className="relative min-w-0 flex-[0_0_100%]">
               <LocalizedClientLink href={slide.href} className="block w-full">
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  width={1920}
-                  height={1008}
-                  priority={i === 0}
-                  draggable={false}
-                  className="h-[62vw] max-h-[760px] min-h-[420px] w-full select-none object-cover object-center md:h-[46vw]"
-                />
+                <div className="relative w-full aspect-[16/9] sm:aspect-[1920/1008] max-h-[760px] bg-ink">
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    priority={i === 0}
+                    draggable={false}
+                    className="select-none object-cover sm:object-center"
+                    sizes="100vw"
+                  />
+                </div>
               </LocalizedClientLink>
             </div>
           ))}

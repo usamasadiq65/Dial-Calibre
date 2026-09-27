@@ -324,10 +324,10 @@ export default function AppointmentBookingTemplate({
   const displayWatch = isCustomConsultation ? null : selectedWatch
 
   return (
-    <div className="bg-background text-foreground min-h-screen">
+    <div className="bg-background text-foreground min-h-screen overflow-x-hidden">
       {/* Header Banner */}
       <section className="border-b border-border bg-paper/60">
-        <div className="container-dc py-10 md:py-16">
+        <div className="container-dc py-8 md:py-16">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-muted-foreground"
@@ -341,10 +341,10 @@ export default function AppointmentBookingTemplate({
 
           <div className="mt-6 max-w-2xl">
             <p className="eyebrow text-signal tracking-[0.22em]">OUR STANDARD · BESPOKE CARE</p>
-            <h1 className="mt-4 text-3xl md:text-5xl font-display">
+            <h1 className="mt-4 text-2xl sm:text-3xl md:text-5xl font-display">
               See it closely.<br />Ask questions.<br />Buy with confidence.
             </h1>
-            <p className="mt-4 text-sm md:text-base text-black leading-relaxed">
+            <p className="mt-4 text-xs sm:text-sm md:text-base text-black leading-relaxed">
               Not sure about a watch? Book a private appointment with our horological team to review the piece via live video or call, inspect its macro details under a loupe, and ask any questions before placing your order.
             </p>
           </div>
@@ -352,13 +352,13 @@ export default function AppointmentBookingTemplate({
       </section>
 
       {/* Main Flow: Form on Left, Watch Preview Card on Right */}
-      <section className="container-dc py-10 md:py-16">
-        <div className="grid gap-12 lg:grid-cols-12 items-start">
+      <section className="container-dc py-8 md:py-16 overflow-x-hidden">
+        <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 items-start">
           {/* LEFT COLUMN: Booking Form (7 Cols) */}
-          <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} className="space-y-10">
+          <div className="lg:col-span-7 min-w-0">
+            <form onSubmit={handleSubmit} className="space-y-6 md:space-y-10">
               {/* STEP 1: Select Watch */}
-              <div className="border border-border p-6 md:p-8 bg-background">
+              <div className="border border-border p-4 sm:p-6 md:p-8 bg-background">
                 <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
                   <span className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
                     1. Select Timepiece to Review
@@ -495,7 +495,7 @@ export default function AppointmentBookingTemplate({
               </div>
 
               {/* STEP 2: Consultation Format */}
-              <div className="border border-border p-6 md:p-8 bg-background">
+              <div className="border border-border p-4 sm:p-6 md:p-8 bg-background">
                 <div className="border-b border-border pb-4">
                   <span className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
                     2. Choose Consultation Format
@@ -537,7 +537,7 @@ export default function AppointmentBookingTemplate({
               </div>
 
               {/* STEP 3: Select Date & Time */}
-              <div className="border border-border p-6 md:p-8 bg-background">
+              <div className="border border-border p-4 sm:p-6 md:p-8 bg-background">
                 <div className="border-b border-border pb-4">
                   <span className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
                     3. Choose Preferred Date &amp; Time
@@ -599,7 +599,7 @@ export default function AppointmentBookingTemplate({
               </div>
 
               {/* STEP 4: Contact Information */}
-              <div className="border border-border p-6 md:p-8 bg-background">
+              <div className="border border-border p-4 sm:p-6 md:p-8 bg-background">
                 <div className="border-b border-border pb-4">
                   <span className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
                     4. Your Contact Details
