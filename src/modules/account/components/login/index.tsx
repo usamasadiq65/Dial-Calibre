@@ -59,8 +59,15 @@ const Login = ({ setCurrentView }: Props) => {
     >
       <form action={formAction} className="space-y-6" data-testid="login-form">
         {message?.state === "verification_required" && (
-          <FormMessage tone="success">
-            We sent a verification link to <strong>{message.email}</strong>. Please check your inbox.
+          <FormMessage tone="error">
+            Your account email (<strong>{message.email}</strong>) has not been verified yet. Please check your inbox or{" "}
+            <LocalizedClientLink
+              href={`/verify-account?email=${encodeURIComponent(message.email)}`}
+              className="underline font-semibold hover:text-foreground"
+            >
+              verify your account
+            </LocalizedClientLink>
+            .
           </FormMessage>
         )}
         {message?.state === "error" && (

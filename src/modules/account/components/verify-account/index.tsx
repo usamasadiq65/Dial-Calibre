@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { BadgeCheck, MailCheck, Loader2 } from "lucide-react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { confirmEmailVerification } from "@lib/data/customer"
+import { confirmEmailVerification, resendVerificationEmail } from "@lib/data/customer"
 import { AuthShell } from "../auth-shell"
 import { FormMessage } from "../account-ui"
 
@@ -17,7 +17,36 @@ const VerifyAccount = () => {
 
   const [state, setState] = useState<VerificationState>("idle")
   const [error, setError] = useState<string | null>(null)
+  const [resendStatus, setResendStatus] = useState<{ tone: "success" | "error"; message: string } | null>(null)
+  const [isResending, setIsResending] = useState(false)
   const confirmedRef = useRef(false)
+
+  const handleResend = async () => {
+    if (!email || isResending) return
+    setIsResending(true)
+    setResendStatus(null)
+    try {
+      const res = await resendVerificationEmail(email)
+      if (res.success) {
+        setResendStatus({
+          tone: "success",
+          message: "A new verification email has been dispatched. Please check your inbox.",
+        })
+      } else {
+        setResendStatus({
+          tone: "error",
+          message: res.error || "Failed to dispatch verification email.",
+        })
+      }
+    } catch {
+      setResendStatus({
+        tone: "error",
+        message: "Failed to dispatch verification email. Please try again later.",
+      })
+    } finally {
+      setIsResending(false)
+    }
+  }
 
   useEffect(() => {
     if (tokenFromUrl && !confirmedRef.current) {
@@ -106,6 +135,7 @@ const VerifyAccount = () => {
         </div>
 
         {error && <FormMessage tone="error">{error}</FormMessage>}
+        {resendStatus && <FormMessage tone={resendStatus.tone}>{resendStatus.message}</FormMessage>}
 
         <div className="flex flex-wrap items-center gap-5 pt-2">
           {isVerified ? (
@@ -116,9 +146,21 @@ const VerifyAccount = () => {
               Go to your account
             </LocalizedClientLink>
           ) : (
-            <LocalizedClientLink href="/account" className="link-underline text-sm text-muted-foreground hover:text-foreground">
-              Back to sign in
-            </LocalizedClientLink>
+            <>
+              {email && (
+                <button
+                  type="button"
+                  onClick={handleResend}
+                  disabled={isResending}
+                  className="inline-flex items-center justify-center bg-foreground px-6 py-3.5 text-[11px] uppercase tracking-[0.22em] text-background transition hover:bg-signal font-medium disabled:opacity-50"
+                >
+                  {isResending ? "Sending link…" : "Resend verification email"}
+                </button>
+              )}
+              <LocalizedClientLink href="/account" className="link-underline text-sm text-muted-foreground hover:text-foreground">
+                Back to sign in
+              </LocalizedClientLink>
+            </>
           )}
         </div>
 

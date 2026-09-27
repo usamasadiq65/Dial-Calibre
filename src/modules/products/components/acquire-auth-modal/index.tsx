@@ -57,7 +57,7 @@ export default function AcquireAuthModal({
         setErrorMessage(result.error)
         setIsSubmitting(false)
       } else if (result?.state === "verification_required") {
-        setSuccessMessage(`A verification link was sent to ${result.email}. Please verify your email.`)
+        setErrorMessage(`Your account email (${result.email}) has not been verified yet. Please check your inbox for the verification link.`)
         setIsSubmitting(false)
       } else if (result?.state === "success") {
         setSuccessMessage("Authentication successful. Adding timepiece to your bag…")

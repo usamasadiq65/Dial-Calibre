@@ -75,6 +75,28 @@ async function requestVerificationEmail(
   }
 }
 
+// Explicitly resends an account verification email for an unverified customer.
+export async function resendVerificationEmail(
+  email: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  if (!email || typeof email !== "string" || !email.includes("@")) {
+    return { success: false, error: "Please provide a valid email address." }
+  }
+
+  const res = await requestVerificationEmail(email.trim().toLowerCase())
+  if (!res.success) {
+    return {
+      success: false,
+      error: res.error || "Failed to dispatch verification email. Please try again later.",
+    }
+  }
+
+  return {
+    success: true,
+    message: "A verification link has been dispatched to your email address.",
+  }
+}
+
 export const retrieveCustomer = cache(
   async (): Promise<HttpTypes.StoreCustomer | null> => {
     const authHeaders = await getAuthHeaders()
@@ -262,8 +284,7 @@ async function completeLogin(
     }
   }
 
-  // The backend requires email verification and the customer hasn't verified
-  // yet. Send the verification email and ask them to check their inbox.
+  // The backend requires email verification and the customer hasn't verified yet.
   if (
     typeof result === "object" &&
     "verification_required" in result &&
@@ -277,11 +298,8 @@ async function completeLogin(
         failedAttempts: loginAudit.previousFailures,
       }).catch(() => {})
     }
-    try {
-      await requestVerificationEmail(email, result.token)
-    } catch {
-      // Ignore: the customer can resend from the verification page.
-    }
+    // Do NOT automatically send verification email during sign-in.
+    // Verification emails are only sent upon registration or explicit resend request.
     return { state: "verification_required", email }
   }
 
@@ -310,11 +328,8 @@ async function completeLogin(
 
     const verified = await isEmailVerified(email)
     if (!verified) {
-      try {
-        await requestVerificationEmail(email, token)
-      } catch {
-        // Ignore: customer can resend from verification page
-      }
+      // Do NOT automatically send verification email during sign-in.
+      // Verification emails are only sent upon registration or explicit resend request.
       return { state: "verification_required", email }
     }
 
