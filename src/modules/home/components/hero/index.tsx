@@ -3,29 +3,24 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import LocalizedClientLink from "@modules/common/components/localized-client-link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const SLIDES = [
   {
     src: "/images/heroSection-images/rolex.png",
     alt: "Rolex Luxury Watch Campaign",
-    href: "/store",
   },
   {
     src: "/images/heroSection-images/rolex2.png",
     alt: "Rolex Heritage Campaign",
-    href: "/store",
   },
   {
     src: "/images/heroSection-images/Seiko5.png",
     alt: "Seiko 5 Sports Campaign",
-    href: "/store",
   },
   {
     src: "/images/heroSection-images/tagheuer-carrera.png",
     alt: "TAG Heuer Carrera Campaign",
-    href: "/store",
   },
 ];
 
@@ -105,19 +100,17 @@ const Hero = () => {
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, i) => (
             <div key={i} className="relative min-w-0 flex-[0_0_100%]">
-              <LocalizedClientLink href={slide.href} className="block w-full">
-                <div className="relative w-full aspect-[16/9] sm:aspect-[1920/1008] max-h-[760px] bg-ink">
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    priority={i === 0}
-                    draggable={false}
-                    className="select-none object-cover sm:object-center"
-                    sizes="100vw"
-                  />
-                </div>
-              </LocalizedClientLink>
+              <div className="relative w-full aspect-[16/9] sm:aspect-[1920/1008] max-h-[760px] bg-ink">
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={i === 0}
+                  draggable={false}
+                  className="select-none object-cover sm:object-center"
+                  sizes="100vw"
+                />
+              </div>
             </div>
           ))}
         </div>
