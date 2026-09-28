@@ -3,6 +3,7 @@ import { Suspense } from "react"
 import { PageShell } from "@modules/common/components/page-shell"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
+import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 export const metadata: Metadata = {
   title: "New Arrivals — Dial Calibre",
@@ -10,10 +11,21 @@ export const metadata: Metadata = {
     "The most recent pre-owned timepieces to join the Dial Calibre collection, each examined, timed and described plainly.",
 }
 
-export default async function NewArrivalsPage(props: {
+type NewArrivalsSearchParams = Record<string, string | string[] | undefined> & {
+  sortBy?: SortOptions
+  page?: string
+}
+
+type Props = {
   params: Promise<{ countryCode: string }>
-}) {
+  searchParams: Promise<NewArrivalsSearchParams>
+}
+
+export default async function NewArrivalsPage(props: Props) {
   const { countryCode } = await props.params
+  const searchParams = await props.searchParams
+  const pageNumber = searchParams.page ? parseInt(searchParams.page) : 1
+  const sort = searchParams.sortBy || "created_at"
 
   return (
     <PageShell
@@ -25,8 +37,8 @@ export default async function NewArrivalsPage(props: {
       <section className="container-dc py-12 md:py-16">
         <Suspense fallback={<SkeletonProductGrid />}>
           <PaginatedProducts
-            sortBy="created_at"
-            page={1}
+            sortBy={sort}
+            page={pageNumber}
             countryCode={countryCode}
           />
         </Suspense>
