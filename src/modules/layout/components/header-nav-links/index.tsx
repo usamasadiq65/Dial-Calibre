@@ -198,14 +198,14 @@ export default function HeaderNavLinks({
                 onClick={() => setOpen(null)}
                 className="group col-span-6 grid grid-cols-[1.35fr_1fr] items-center gap-8 border border-border p-4 bg-paper/50 hover:bg-paper transition-colors"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper border border-border">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper/80 border border-border flex items-center justify-center p-3">
                   <Image
                     key={preview.image}
                     src={preview.image}
                     alt={preview.label}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.03]"
+                    className="object-contain p-2 transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <div>

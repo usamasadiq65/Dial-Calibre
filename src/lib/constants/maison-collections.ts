@@ -30,7 +30,7 @@ export const MAISON_COLLECTIONS: MaisonCollectionDef[] = [
     label: "Citizen Automatic",
     brandKey: "citizen",
     caption: "Renowned Japanese craftsmanship and precision automatic mechanical calibers.",
-    defaultImage: "/assets/category-men.jpg",
+    defaultImage: "/assets/chatgpt-gemini-images/citizen-octagonal.png",
   },
   {
     id: "orient-automatic",
@@ -38,7 +38,7 @@ export const MAISON_COLLECTIONS: MaisonCollectionDef[] = [
     label: "Orient Automatic",
     brandKey: "orient",
     caption: "In-house mechanical watchmaking with distinctive dials and robust automatic movements.",
-    defaultImage: "/assets/category-chronographs.jpg",
+    defaultImage: "/assets/chatgpt-gemini-images/orient-multi-calendar.png",
   },
   {
     id: "ricoh-automatic",
@@ -46,7 +46,7 @@ export const MAISON_COLLECTIONS: MaisonCollectionDef[] = [
     label: "Ricoh Automatic",
     brandKey: "ricoh",
     caption: "Rare vintage Japanese automatic mechanical references with distinctive retro geometry.",
-    defaultImage: "/assets/editorial-watchmaker.jpg",
+    defaultImage: "/assets/chatgpt-gemini-images/ricoh-maroon-sector.png",
   },
   {
     id: "western-automatic-handwinding",
@@ -54,7 +54,7 @@ export const MAISON_COLLECTIONS: MaisonCollectionDef[] = [
     label: "Western Automatic / Handwinding",
     brandKey: "western",
     caption: "Classic vintage horology showcasing automatic and traditional hand-wound calibers.",
-    defaultImage: "/assets/menu-dress.jpg",
+    defaultImage: "/assets/chatgpt-gemini-images/west-end-sowar.png",
   },
 ]
 
