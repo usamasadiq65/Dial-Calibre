@@ -11,7 +11,7 @@ export default function WhatsAppFloatingButton() {
       <div className="relative">
         <span className="animate-ping absolute -inset-0.5 rounded-full bg-[#25D366] opacity-30" />
         <a
-          href="https://wa.me/923214843175?text=Hello%20Dial%20Calibre%2C%20I%20have%20an%20inquiry%20about%20a%20watch."
+          href="https://wa.me/923194843145?text=Hello%20Dial%20Calibre%2C%20I%20have%20an%20inquiry%20about%20a%20watch."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Dial Calibre on WhatsApp"
