@@ -9,7 +9,7 @@ export default function WhatsAppFloatingButton() {
       className="fixed bottom-6 right-6 z-50 select-none print:hidden"
     >
       <a
-        href="https://wa.me/923219485755?text=Hello%20Dial%20Calibre%2C%20I%20have%20an%20inquiry%20about%20a%20watch."
+        href="https://wa.me/923214843175?text=Hello%20Dial%20Calibre%2C%20I%20have%20an%20inquiry%20about%20a%20watch."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Dial Calibre on WhatsApp"
