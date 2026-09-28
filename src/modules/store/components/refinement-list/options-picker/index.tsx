@@ -43,24 +43,6 @@ export const DEFAULT_WATCH_FACETS: FacetGroup[] = [
     ],
   },
   {
-    id: "movement",
-    title: "MOVEMENT",
-    values: [
-      { id: "movement:Automatic", label: "Automatic" },
-      { id: "movement:Hand-winding", label: "Hand-winding" },
-      { id: "movement:Quartz", label: "Quartz" },
-    ],
-  },
-  {
-    id: "material",
-    title: "MATERIAL",
-    values: [
-      { id: "material:Stainless Steel", label: "Stainless Steel" },
-      { id: "material:Two-Tone", label: "Two-Tone" },
-      { id: "material:Yellow Gold", label: "Yellow Gold" },
-    ],
-  },
-  {
     id: "condition",
     title: "CONDITION",
     values: [
