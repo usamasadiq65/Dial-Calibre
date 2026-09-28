@@ -101,23 +101,23 @@ const Addresses = ({
           <div className="text-small-regular">
             {shippingAddress ? (
               <div className="flex items-start gap-x-8">
-                <div className="flex items-start gap-x-1 w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full">
                   <div
-                    className="flex flex-col w-1/3"
+                    className="flex flex-col min-w-0"
                     data-testid="shipping-address-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
                       Shipping Address
                     </Text>
-                    <Text className="txt-medium text-ui-fg-subtle">
+                    <Text className="txt-medium text-ui-fg-subtle break-words">
                       {shippingAddress.first_name}{" "}
                       {shippingAddress.last_name}
                     </Text>
-                    <Text className="txt-medium text-ui-fg-subtle">
+                    <Text className="txt-medium text-ui-fg-subtle break-words">
                       {shippingAddress.address_1}{" "}
                       {shippingAddress.address_2}
                     </Text>
-                    <Text className="txt-medium text-ui-fg-subtle">
+                    <Text className="txt-medium text-ui-fg-subtle break-words">
                       {shippingAddress.postal_code},{" "}
                       {shippingAddress.city}
                     </Text>
@@ -127,22 +127,22 @@ const Addresses = ({
                   </div>
 
                   <div
-                    className="flex flex-col w-1/3 "
+                    className="flex flex-col min-w-0"
                     data-testid="shipping-contact-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
                       Contact
                     </Text>
-                    <Text className="txt-medium text-ui-fg-subtle">
+                    <Text className="txt-medium text-ui-fg-subtle break-all">
                       {contactPhone || "—"}
                     </Text>
-                    <Text className="txt-medium text-ui-fg-subtle">
+                    <Text className="txt-medium text-ui-fg-subtle break-all">
                       {contactEmail || "—"}
                     </Text>
                   </div>
 
                   <div
-                    className="flex flex-col w-1/3"
+                    className="flex flex-col min-w-0"
                     data-testid="billing-address-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
@@ -150,20 +150,20 @@ const Addresses = ({
                     </Text>
 
                     {sameAsBilling ? (
-                      <Text className="txt-medium text-ui-fg-subtle">
+                      <Text className="txt-medium text-ui-fg-subtle break-words">
                         Billing and delivery address are the same.
                       </Text>
                     ) : (
                       <>
-                        <Text className="txt-medium text-ui-fg-subtle">
+                        <Text className="txt-medium text-ui-fg-subtle break-words">
                           {cart?.billing_address?.first_name}{" "}
                           {cart?.billing_address?.last_name}
                         </Text>
-                        <Text className="txt-medium text-ui-fg-subtle">
+                        <Text className="txt-medium text-ui-fg-subtle break-words">
                           {cart?.billing_address?.address_1}{" "}
                           {cart?.billing_address?.address_2}
                         </Text>
-                        <Text className="txt-medium text-ui-fg-subtle">
+                        <Text className="txt-medium text-ui-fg-subtle break-words">
                           {cart?.billing_address?.postal_code},{" "}
                           {cart?.billing_address?.city}
                         </Text>
