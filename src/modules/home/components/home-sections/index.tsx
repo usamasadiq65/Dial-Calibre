@@ -90,8 +90,8 @@ const BanknoteIcon = ({ className }: { className?: string; strokeWidth?: number;
 )
 
 const watchmaker = "/assets/editorial-watchmaker.jpg"
-const promoSport = "/assets/promo-sport.jpg"
-const promoGifting = "/assets/promo-gifting.jpg"
+const promoSport = "/assets/promo-sport.png"
+const promoGifting = "/assets/promo-gifting.png"
 const breitlingBanner = "/images/dial-calibre-landing-page-images/breitling-master-replica.png"
 const rolexBanner = "/images/dial-calibre-landing-page-images/rolex-master-replica.png"
 
@@ -185,17 +185,17 @@ export function EditorialSplit() {
 const PROMOS = [
   {
     image: promoSport,
-    eyebrow: "Chapter 02",
-    title: "Built for altitude",
-    copy: "Field, dive and GMT references made for the long way round.",
-    href: "/store",
+    eyebrow: "EVERYDAY ESSENTIALS",
+    title: "Made for every day",
+    copy: "A dependable automatic with a sharp black dial, built to move effortlessly from workdays to weekends.",
+    href: "/products/seiko-5-automatic-jet-black-dial",
   },
   {
     image: promoGifting,
-    eyebrow: "Gifting",
-    title: "The considered gift",
-    copy: "Presentation boxes, engraving and complimentary sizing.",
-    href: "/store",
+    eyebrow: "GIFTING",
+    title: "A timeless gift",
+    copy: "Vintage character, golden details and mechanical charm, chosen to mark something worth remembering.",
+    href: "/products/rado-voyager-automatic-cushion-case",
   },
 ]
 
