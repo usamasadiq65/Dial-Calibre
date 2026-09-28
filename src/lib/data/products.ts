@@ -213,15 +213,35 @@ export const listProductsWithSort = async ({
         if (key === "maison" || key === "brand") {
           const brand = String(meta.brand || "").toLowerCase().trim()
           const maison = String(meta.maison || "").toLowerCase().trim()
-          return allowedValues.some(
-            (val) =>
-              (brand && brand.includes(val)) ||
-              (maison && maison.includes(val)) ||
-              (title && title.includes(val)) ||
-              (handle && handle.includes(val)) ||
-              (val && brand.includes(val.toLowerCase())) ||
-              (val && maison.includes(val.toLowerCase()))
-          )
+          return allowedValues.some((val) => {
+            const v = val.toLowerCase().trim()
+            if (v === "western" || v === "west-end" || v === "west end" || v === "west") {
+              return (
+                brand.includes("western") ||
+                brand.includes("west end") ||
+                brand.includes("west-end") ||
+                brand.includes("west") ||
+                maison.includes("western") ||
+                maison.includes("west end") ||
+                maison.includes("west-end") ||
+                maison.includes("west") ||
+                title.includes("western") ||
+                title.includes("west end") ||
+                title.includes("west") ||
+                handle.includes("western") ||
+                handle.includes("west-end") ||
+                handle.includes("west")
+              )
+            }
+            return (
+              (brand && brand.includes(v)) ||
+              (maison && maison.includes(v)) ||
+              (title && title.includes(v)) ||
+              (handle && handle.includes(v)) ||
+              (v && brand.includes(v)) ||
+              (v && maison.includes(v))
+            )
+          })
         } else if (key === "collection") {
           const catHandles = (p.categories || []).map((c) => (c.handle || "").toLowerCase())
           const collHandle = (p.collection?.handle || "").toLowerCase()

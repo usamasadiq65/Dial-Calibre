@@ -79,6 +79,25 @@ export function matchesMaisonBrand(
   const handle = String((product as HttpTypes.StoreProduct).handle || "").toLowerCase().trim()
   const key = brandKey.toLowerCase().trim()
 
+  if (key === "western" || key === "west" || key === "west-end" || key === "west end") {
+    return (
+      brand.includes("western") ||
+      brand.includes("west end") ||
+      brand.includes("west-end") ||
+      brand.includes("west") ||
+      maison.includes("western") ||
+      maison.includes("west end") ||
+      maison.includes("west-end") ||
+      maison.includes("west") ||
+      title.includes("western") ||
+      title.includes("west end") ||
+      title.includes("west") ||
+      handle.includes("western") ||
+      handle.includes("west-end") ||
+      handle.includes("west")
+    )
+  }
+
   return (
     brand.includes(key) ||
     maison.includes(key) ||
