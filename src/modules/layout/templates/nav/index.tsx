@@ -62,7 +62,7 @@ export default async function Nav() {
       {/* Announcement Bar - Pakistan Only (Scrolls away) */}
       <div className="bg-neutral-950 text-neutral-300 border-b border-neutral-800 py-1.5 sm:py-2">
         <div className="container-dc flex flex-col md:flex-row items-center justify-between gap-2 md:gap-4 text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-center md:text-left">
-          <span className="truncate text-neutral-300/90 font-medium">
+          <span className="truncate text-white font-medium">
             AUTHENTICATED TIMEPIECES · INSURED DELIVERY ACROSS PAKISTAN
           </span>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 shrink-0">
