@@ -135,7 +135,7 @@ export default function NavSearch() {
     <div ref={searchContainerRef} className="relative">
       {/* Search Input Box */}
       <form onSubmit={handleSubmit} className="relative flex items-center">
-        <div className="relative flex items-center bg-[#f2f2f2] hover:bg-[#e8e8e8] transition-colors border border-transparent focus-within:border-neutral-400 focus-within:bg-white px-3.5 py-1.5 w-36 sm:w-48 lg:w-60">
+        <div className="relative flex items-center bg-[#f2f2f2] hover:bg-[#e8e8e8] transition-colors border border-transparent focus-within:border-neutral-400 focus-within:bg-white px-3 py-1.5 sm:px-3.5 sm:py-2 w-36 xs:w-44 sm:w-52 lg:w-64 h-9 sm:h-10">
           <input
             type="text"
             value={query}
@@ -145,7 +145,7 @@ export default function NavSearch() {
               if (!isOpen) setIsOpen(true)
             }}
             placeholder="Search"
-            className="w-full bg-transparent text-xs text-foreground placeholder:text-neutral-500 focus:outline-none pr-6 font-sans"
+            className="w-full bg-transparent text-xs sm:text-sm text-foreground placeholder:text-neutral-500 focus:outline-none pr-6 font-sans"
           />
           <button
             type="submit"

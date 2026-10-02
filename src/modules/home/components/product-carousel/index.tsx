@@ -146,7 +146,7 @@ export default function ProductCarousel({
   if (!watchProducts || watchProducts.length === 0) return null
 
   return (
-    <section className="py-14 md:py-20">
+    <section className="pt-10 pb-4 md:py-20">
       <div className="container-dc">
         <div className="flex items-end justify-between gap-6">
           <div>
@@ -190,7 +190,7 @@ export default function ProductCarousel({
         </div>
       </div>
 
-      <div className="container-dc mt-8 md:hidden">
+      <div className="container-dc mt-4 md:hidden">
         <LocalizedClientLink href={viewAllHref} className="link-underline text-sm">
           View all
         </LocalizedClientLink>

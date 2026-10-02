@@ -97,7 +97,7 @@ const rolexBanner = "/images/dial-calibre-landing-page-images/rolex-master-repli
 
 export function FeaturedBrandBanner() {
   return (
-    <section className="py-8 md:py-14 border-b border-border bg-background">
+    <section className="pt-2 pb-8 md:py-14 border-b border-border bg-background">
       <div className="container-dc">
         <LocalizedClientLink
           href="/products/breitling-for-bentley-motors-open-heart-replica"
@@ -120,7 +120,7 @@ export function FeaturedBrandBanner() {
 
 export function RolexFeatureBanner() {
   return (
-    <section className="py-8 md:py-14 border-b border-border bg-background">
+    <section className="pt-3 pb-3 md:py-14 border-b-0 md:border-b border-border bg-background">
       <div className="container-dc">
         <LocalizedClientLink
           href="/products/rolex-cosmograph-daytona-diamond-dial-two-tone-replica"
@@ -201,23 +201,35 @@ const PROMOS = [
 
 export function PromoPair() {
   return (
-    <section className="py-14 md:py-20">
-      <div className="container-dc grid gap-4 md:grid-cols-2 md:gap-6">
+    <section className="pt-3 pb-14 md:py-20">
+      <div className="container-dc grid gap-6 md:grid-cols-2 md:gap-6">
         {PROMOS.map((p) => (
-          <LocalizedClientLink key={p.title} href={p.href} className="group relative block overflow-hidden">
-            <Image
-              src={p.image}
-              alt={p.title}
-              width={1400}
-              height={1000}
-              className="aspect-[7/5] w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-7 text-background md:p-10">
-              <p className="eyebrow text-background/70">{p.eyebrow}</p>
-              <h3 className="mt-3 text-3xl md:text-4xl">{p.title}</h3>
-              <p className="mt-2 max-w-sm text-sm text-background/75">{p.copy}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm">
+          <LocalizedClientLink
+            key={p.title}
+            href={p.href}
+            className="group relative flex flex-col md:block overflow-hidden border border-border md:border-transparent bg-neutral-950 md:bg-transparent shadow-sm md:shadow-none transition-all duration-300 hover:border-neutral-700"
+          >
+            {/* Watch Photo Container - Unobstructed on mobile */}
+            <div className="relative aspect-[7/5] w-full overflow-hidden bg-neutral-950">
+              <Image
+                src={p.image}
+                alt={p.title}
+                width={1400}
+                height={1000}
+                className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+              />
+              {/* Desktop-only Cinematic Gradient Overlay */}
+              <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+            </div>
+
+            {/* Content: Cleanly positioned below image on mobile so watch is fully visible, overlaid on desktop */}
+            <div className="flex flex-col justify-between p-6 sm:p-7 md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent md:p-8 lg:p-10 text-white">
+              <div>
+                <p className="eyebrow text-white tracking-[0.26em]">{p.eyebrow}</p>
+                <h3 className="mt-2.5 sm:mt-3 text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-display text-white">{p.title}</h3>
+                <p className="mt-2 max-w-sm text-sm text-white leading-relaxed">{p.copy}</p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-white group-hover:text-amber-300 transition-colors">
                 Explore
                 <ArrowRightIcon
                   className="size-4 transition-transform duration-500 group-hover:translate-x-1.5"

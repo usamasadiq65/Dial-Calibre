@@ -92,10 +92,26 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 ]
 
 const SOCIALS = [
-  { label: "Instagram", Icon: InstagramIcon },
-  { label: "YouTube", Icon: YoutubeIcon },
-  { label: "TikTok", Icon: TiktokIcon },
-  { label: "Facebook", Icon: FacebookIcon },
+  {
+    label: "Instagram",
+    Icon: InstagramIcon,
+    href: "https://www.instagram.com/dialcalibre/",
+  },
+  {
+    label: "TikTok",
+    Icon: TiktokIcon,
+    href: "https://www.tiktok.com/@dialcalibre",
+  },
+  {
+    label: "Facebook",
+    Icon: FacebookIcon,
+    href: "https://m.facebook.com/profile.php?id=61594861352622",
+  },
+  {
+    label: "YouTube",
+    Icon: YoutubeIcon,
+    href: "https://www.youtube.com/@DialCalibre",
+  },
 ]
 
 function LinkList({ links }: { links: FooterLink[] }) {
@@ -139,7 +155,7 @@ export default function Footer() {
               occasionally, never noisily.
             </p>
             <form
-              className="mt-6 flex max-w-sm flex-col gap-3 sm:flex-row"
+              className="mt-6 flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:gap-2.5"
               action="#"
             >
               <label className="sr-only" htmlFor="footer-email">
@@ -149,12 +165,12 @@ export default function Footer() {
                 id="footer-email"
                 type="email"
                 required
-                placeholder="Email address"
-                className="h-12 min-w-0 flex-1 border border-border bg-background px-4 text-sm text-black outline-none placeholder:text-neutral-500 focus:border-black"
+                placeholder="Enter your email address"
+                className="h-14 min-h-[56px] w-full flex-1 border-2 border-black bg-white px-5 text-base text-black outline-none placeholder:text-neutral-500 focus:border-black focus:ring-2 focus:ring-black/20 shadow-sm transition-all"
               />
               <button
                 type="submit"
-                className="h-12 shrink-0 border border-black bg-black px-6 text-[11px] uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-85"
+                className="h-14 min-h-[56px] shrink-0 border-2 border-black bg-black px-8 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white transition-all hover:bg-neutral-800 active:scale-[0.99] shadow-sm"
               >
                 Sign up
               </button>
@@ -162,10 +178,12 @@ export default function Footer() {
 
             <h2 className="eyebrow mt-10 font-sans text-[10px] text-black">Follow us</h2>
             <div className="mt-4 flex items-center gap-6">
-              {SOCIALS.map(({ label, Icon }) => (
+              {SOCIALS.map(({ label, Icon, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="text-black transition-colors duration-300 hover:text-black/70"
                 >
