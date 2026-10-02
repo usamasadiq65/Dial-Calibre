@@ -88,7 +88,7 @@ export default function CategoryTemplate({
         className="container-dc py-10 md:py-16"
         data-testid="category-container"
       >
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-12 items-start">
           <div className="w-full lg:w-64 shrink-0">
             <RefinementList
               sortBy={sort}

@@ -74,20 +74,21 @@ const RefinementList = ({
   return (
     <>
       {/* Mobile filter button */}
-      {!hideOptionsPicker && (
-        <div className="mb-4 lg:hidden">
-          <button
-            onClick={() => setMobileDrawerOpen(true)}
-            className="flex items-center gap-2 border border-border px-4 py-2 text-[11px] tracking-[0.14em] uppercase text-foreground w-full justify-center"
-          >
-            <SlidersHorizontal className="size-3.5" strokeWidth={1.5} />
-            Filter{selectedOptionValueIds.length ? ` (${selectedOptionValueIds.length})` : ""}
-          </button>
-        </div>
-      )}
+      <div className="mb-4 lg:hidden">
+        <button
+          onClick={() => setMobileDrawerOpen(true)}
+          className="flex items-center gap-2 border border-border bg-background hover:bg-neutral-50 px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase text-foreground w-full justify-center transition-colors shadow-sm"
+        >
+          <SlidersHorizontal className="size-3.5" strokeWidth={1.8} />
+          <span>
+            {hideOptionsPicker ? "Sort" : "Filter & Sort"}
+            {selectedOptionValueIds.length ? ` (${selectedOptionValueIds.length})` : ""}
+          </span>
+        </button>
+      </div>
 
-      {/* Desktop sidebar */}
-      <div className="flex flex-col gap-6">
+      {/* Desktop sidebar - hidden on mobile screens */}
+      <div className="hidden lg:flex flex-col gap-6">
         <div className="flex items-baseline justify-between border-b border-border pb-3">
           <span className="eyebrow text-foreground">Refine</span>
           {selectedOptionValueIds.length > 0 && (
@@ -115,42 +116,53 @@ const RefinementList = ({
       </div>
 
       {/* Mobile Drawer */}
-      {!hideOptionsPicker && mobileDrawerOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+      {mobileDrawerOpen && (
+        <div className="fixed inset-0 z-[130] lg:hidden">
           <div
             onClick={() => setMobileDrawerOpen(false)}
-            className="absolute inset-0 bg-ink/50 backdrop-blur-sm transition-opacity"
+            className="absolute inset-0 bg-ink/60 backdrop-blur-sm transition-opacity"
           />
-          <div className="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-background border-r border-border transition-transform">
+          <div className="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-background border-r border-border transition-transform shadow-2xl">
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
-              <span className="eyebrow text-foreground">Refine</span>
+              <span className="eyebrow text-foreground">
+                {hideOptionsPicker ? "Sort Timepieces" : "Filter & Sort"}
+              </span>
               <button
                 aria-label="Close filters"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground p-1"
               >
                 <X className="size-5" strokeWidth={1.4} />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-5 py-4">
-              <OptionsPicker
-                selectedValueIds={selectedOptionValueIds}
-                setOptionValueIds={setOptionValueIds}
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+              <SortProducts
+                sortBy={sortBy}
+                setQueryParams={setQueryParams}
+                data-testid={dataTestId}
               />
+              {!hideOptionsPicker && (
+                <OptionsPicker
+                  selectedValueIds={selectedOptionValueIds}
+                  setOptionValueIds={setOptionValueIds}
+                />
+              )}
             </div>
-            <div className="flex gap-3 border-t border-border px-5 py-4">
-              <button
-                onClick={() => {
-                  clearAllFilters()
-                  setMobileDrawerOpen(false)
-                }}
-                className="flex-1 border border-border px-4 py-3 text-[11px] tracking-[0.22em] uppercase text-foreground"
-              >
-                Clear
-              </button>
+            <div className="flex gap-3 border-t border-border px-5 py-4 bg-background">
+              {!hideOptionsPicker && selectedOptionValueIds.length > 0 && (
+                <button
+                  onClick={() => {
+                    clearAllFilters()
+                    setMobileDrawerOpen(false)
+                  }}
+                  className="flex-1 border border-border px-4 py-3 text-[11px] tracking-[0.22em] uppercase text-foreground hover:bg-neutral-100 transition-colors"
+                >
+                  Clear
+                </button>
+              )}
               <button
                 onClick={() => setMobileDrawerOpen(false)}
-                className="flex-1 bg-ink px-4 py-3 text-[11px] tracking-[0.22em] uppercase text-background"
+                className="flex-1 bg-ink px-4 py-3 text-[11px] tracking-[0.22em] uppercase text-background hover:bg-neutral-800 transition-colors"
               >
                 Done
               </button>

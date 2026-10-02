@@ -63,7 +63,7 @@ const StoreTemplate = ({
         className="container-dc pb-16 pt-8 md:pt-10"
         data-testid="category-container"
       >
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-14">
           <aside className="w-full lg:w-60 shrink-0">
             <RefinementList sortBy={sort} />
           </aside>
