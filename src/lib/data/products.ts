@@ -1,5 +1,6 @@
 "use server"
 
+import { matchesMaisonBrand } from "@lib/constants/maison-collections"
 import { sdk } from "@lib/config"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 import { sortProducts } from "@lib/util/sort-products"
@@ -19,11 +20,13 @@ export const listProducts = async ({
   queryParams,
   countryCode,
   regionId,
+  fresh = false,
 }: {
   pageParam?: number
   queryParams?: ProductListQueryParams
   countryCode?: string
   regionId?: string
+  fresh?: boolean
 }): Promise<{
   response: { products: HttpTypes.StoreProduct[]; count: number }
   nextPage: number | null
@@ -74,8 +77,8 @@ export const listProducts = async ({
           ...queryParams,
         },
         headers,
-        next,
-        cache: process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
+        ...(fresh ? {} : { next }),
+        cache: fresh || process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
       }
     )
     .then(({ products, count }) => {
@@ -97,11 +100,36 @@ export const listProducts = async ({
         queryParams,
       }
     })
-    .catch(() => ({
-      response: { products: [], count: 0 },
-      nextPage: null,
-      queryParams,
-    }))
+    .catch((error) => {
+      if (fresh) throw error
+      return { response: { products: [], count: 0 }, nextPage: null, queryParams }
+    })
+}
+
+/** Fetch every catalog page before calculating brand or collection totals. */
+export const listAllProducts = async ({
+  countryCode,
+  queryParams,
+  fresh = true,
+}: {
+  countryCode: string
+  queryParams?: ProductListQueryParams
+  fresh?: boolean
+}): Promise<HttpTypes.StoreProduct[]> => {
+  const products = new Map<string, HttpTypes.StoreProduct>()
+  let pageParam = 1
+  while (true) {
+    const { response, nextPage } = await listProducts({
+      countryCode,
+      pageParam,
+      queryParams: { ...queryParams, offset: (pageParam - 1) * 100, limit: 100 },
+      fresh,
+    })
+    for (const product of response.products) products.set(product.id, product)
+    if (nextPage === null) break
+    pageParam = nextPage
+  }
+  return Array.from(products.values())
 }
 
 /**
@@ -135,32 +163,14 @@ export const listProductsWithSort = async ({
   const watchFacetFilters = optionFilters.filter((f) => f.includes(":"))
   const rawOptionValueIds = optionFilters.filter((f) => !f.includes(":"))
 
-  // Accumulate all products across batches if count > limit to eliminate the 100-product cap
-  const fetchBatchSize = 100
-  const allProducts: HttpTypes.StoreProduct[] = []
-  let currentPage = 1
-  while (true) {
-    const {
-      response: { products: batch },
-      nextPage,
-    } = await listProducts({
-      pageParam: currentPage,
-      queryParams: {
-        ...queryParams,
-        ...(q ? { q } : {}),
-        ...(rawOptionValueIds.length ? { option_value_id: rawOptionValueIds } : {}),
-        limit: fetchBatchSize,
-      },
-      countryCode,
-    })
-
-    allProducts.push(...batch)
-
-    if (nextPage === null) {
-      break
-    }
-    currentPage = nextPage
-  }
+  const allProducts = await listAllProducts({
+    countryCode,
+    queryParams: {
+      ...queryParams,
+      ...(q ? { q } : {}),
+      ...(rawOptionValueIds.length ? { option_value_id: rawOptionValueIds } : {}),
+    },
+  })
 
   // Filter products by q search term if provided
   let filteredProducts = allProducts
@@ -209,37 +219,7 @@ export const listProductsWithSort = async ({
 
       return Object.entries(filtersByKey).every(([key, allowedValues]) => {
         if (key === "maison" || key === "brand") {
-          const brand = String(meta.brand || "").toLowerCase().trim()
-          const maison = String(meta.maison || "").toLowerCase().trim()
-          return allowedValues.some((val) => {
-            const v = val.toLowerCase().trim()
-            if (v === "western" || v === "west-end" || v === "west end" || v === "west") {
-              return (
-                brand.includes("western") ||
-                brand.includes("west end") ||
-                brand.includes("west-end") ||
-                brand.includes("west") ||
-                maison.includes("western") ||
-                maison.includes("west end") ||
-                maison.includes("west-end") ||
-                maison.includes("west") ||
-                title.includes("western") ||
-                title.includes("west end") ||
-                title.includes("west") ||
-                handle.includes("western") ||
-                handle.includes("west-end") ||
-                handle.includes("west")
-              )
-            }
-            return (
-              (brand && brand.includes(v)) ||
-              (maison && maison.includes(v)) ||
-              (title && title.includes(v)) ||
-              (handle && handle.includes(v)) ||
-              (v && brand.includes(v)) ||
-              (v && maison.includes(v))
-            )
-          })
+          return allowedValues.some((value) => matchesMaisonBrand(p, value))
         } else if (key === "collection") {
           const catHandles = (p.categories || []).map((c) => (c.handle || "").toLowerCase())
           const collHandle = (p.collection?.handle || "").toLowerCase()

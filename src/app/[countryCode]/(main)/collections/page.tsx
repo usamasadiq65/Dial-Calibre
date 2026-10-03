@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { PageShell } from "@modules/common/components/page-shell"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { listProducts } from "@lib/data/products"
+import { listAllProducts } from "@lib/data/products"
 import { getActiveMaisonCollections } from "@lib/constants/maison-collections"
 
 export const metadata: Metadata = {
@@ -16,12 +16,7 @@ export default async function CollectionsPage(props: {
   const params = await props.params
   const countryCode = params.countryCode || "pk"
 
-  const {
-    response: { products },
-  } = await listProducts({
-    countryCode,
-    queryParams: { limit: 100 },
-  }).catch(() => ({ response: { products: [] } }))
+  const products = await listAllProducts({ countryCode })
 
   const items = getActiveMaisonCollections(products)
 

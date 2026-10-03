@@ -79,6 +79,11 @@ export function matchesMaisonBrand(
   const handle = String((product as HttpTypes.StoreProduct).handle || "").toLowerCase().trim()
   const key = brandKey.toLowerCase().trim()
 
+  // Alba is a separate brand even when its description mentions Seiko.
+  if (key === "seiko" && [brand, maison, title, handle].some((value) => value.includes("alba"))) {
+    return false
+  }
+
   if (key === "western" || key === "west" || key === "west-end" || key === "west end") {
     return (
       brand.includes("western") ||
