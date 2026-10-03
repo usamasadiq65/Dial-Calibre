@@ -197,7 +197,6 @@ export async function signup(
   const password = formData.get("password") as string
   const customerForm = {
     email: formData.get("email") as string,
-    password,
     first_name: formData.get("first_name") as string,
     last_name: formData.get("last_name") as string,
     phone: formData.get("phone") as string,
@@ -397,10 +396,6 @@ export async function confirmEmailVerification(
 
     if (targetEmail) {
       await setEmailVerified(targetEmail)
-    }
-
-    if (pending && pending.email && pending.password) {
-      await completeLogin(pending.email, pending.password)
     }
 
     return { success: true }

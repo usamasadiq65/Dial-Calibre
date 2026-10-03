@@ -9,18 +9,13 @@ const S3_HOSTNAME = process.env.MEDUSA_CLOUD_S3_HOSTNAME
 const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
 
 const path = require("path")
+const { PHASE_DEVELOPMENT_SERVER } = require("next/constants")
 
 /**
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
   outputFileTracingRoot: path.join(__dirname, "./"),
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   reactStrictMode: true,
   logging: {
     fetches: {
@@ -54,4 +49,8 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+// Keep dev manifests separate so production builds cannot overwrite a running dev server.
+module.exports = (phase) => ({
+  ...nextConfig,
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+})

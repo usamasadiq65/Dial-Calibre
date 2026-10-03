@@ -91,7 +91,7 @@ export const listProducts = async ({
       return {
         response: {
           products: watchProducts,
-          count: watchProducts.length,
+          count,
         },
         nextPage: nextPage,
         queryParams,
@@ -109,7 +109,7 @@ export const listProducts = async ({
  * It will then return the paginated products based on the page and limit parameters.
  */
 export const listProductsWithSort = async ({
-  page = 0,
+  page = 1,
   queryParams,
   sortBy = "created_at",
   countryCode,
@@ -139,11 +139,10 @@ export const listProductsWithSort = async ({
   const fetchBatchSize = 100
   const allProducts: HttpTypes.StoreProduct[] = []
   let currentPage = 1
-  let totalCount = 0
-
-  do {
+  while (true) {
     const {
-      response: { products: batch, count },
+      response: { products: batch },
+      nextPage,
     } = await listProducts({
       pageParam: currentPage,
       queryParams: {
@@ -155,14 +154,13 @@ export const listProductsWithSort = async ({
       countryCode,
     })
 
-    totalCount = count
     allProducts.push(...batch)
 
-    if (batch.length < fetchBatchSize || allProducts.length >= totalCount) {
+    if (nextPage === null) {
       break
     }
-    currentPage++
-  } while (allProducts.length < totalCount)
+    currentPage = nextPage
+  }
 
   // Filter products by q search term if provided
   let filteredProducts = allProducts
@@ -307,11 +305,12 @@ export const listProductsWithSort = async ({
 
   const sortedProducts = sortProducts(filteredProducts, sortBy)
 
-  const pageParam = (page - 1) * limit
+  const currentPageNumber = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1
+  const pageParam = (currentPageNumber - 1) * limit
 
   const filteredCount = filteredProducts.length
 
-  const nextPage = filteredCount > pageParam + limit ? pageParam + limit : null
+  const nextPage = filteredCount > pageParam + limit ? currentPageNumber + 1 : null
 
   const paginatedProducts = sortedProducts.slice(pageParam, pageParam + limit)
 

@@ -68,7 +68,6 @@ export const removeAuthToken = async () => {
 
 export type PendingCustomer = {
   email: string
-  password?: string
   first_name?: string
   last_name?: string
   phone?: string
@@ -80,7 +79,8 @@ export type PendingCustomer = {
 // their inbox, and read them back when creating the customer at login.
 export const setPendingCustomer = async (customer: PendingCustomer) => {
   const cookies = await nextCookies()
-  cookies.set("_medusa_pending_customer", JSON.stringify(customer), {
+  const { email, first_name, last_name, phone } = customer
+  cookies.set("_medusa_signup_profile", JSON.stringify({ email, first_name, last_name, phone }), {
     maxAge: 60 * 60 * 24,
     httpOnly: true,
     sameSite: "strict",
@@ -90,14 +90,15 @@ export const setPendingCustomer = async (customer: PendingCustomer) => {
 
 export const getPendingCustomer = async (): Promise<PendingCustomer | null> => {
   const cookies = await nextCookies()
-  const value = cookies.get("_medusa_pending_customer")?.value
+  const value = cookies.get("_medusa_signup_profile")?.value
 
   if (!value) {
     return null
   }
 
   try {
-    return JSON.parse(value) as PendingCustomer
+    const { email, first_name, last_name, phone } = JSON.parse(value) as PendingCustomer
+    return { email, first_name, last_name, phone }
   } catch {
     return null
   }
@@ -105,9 +106,10 @@ export const getPendingCustomer = async (): Promise<PendingCustomer | null> => {
 
 export const removePendingCustomer = async () => {
   const cookies = await nextCookies()
-  cookies.set("_medusa_pending_customer", "", {
+  cookies.set("_medusa_signup_profile", "", {
     maxAge: -1,
   })
+  cookies.set("_medusa_pending_customer", "", { maxAge: -1 })
 }
 
 export const setEmailVerified = async (email: string) => {

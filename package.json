@@ -11,8 +11,10 @@
     "dev": "next dev -p 8000",
     "build": "next build",
     "start": "next start -p 8000",
-    "clean": "rm -rf .next",
+    "clean": "rm -rf .next .next-dev",
     "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/production-fixes.test.cjs",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {

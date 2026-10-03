@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import fs from "fs/promises"
-import path from "path"
+import { sdk } from "@lib/config"
 import { Resend } from "resend"
 import { DIAL_CALIBRE_EMAIL_HEADER } from "@lib/util/email-logo"
 import { getBaseURL } from "@lib/util/env"
@@ -49,29 +48,27 @@ export type StoredAppointment = {
   status: "confirmed" | "completed" | "canceled"
 }
 
-const DATA_DIR = path.join(process.cwd(), "data")
-const APPOINTMENTS_FILE = path.join(DATA_DIR, "appointments.json")
-
-async function readAppointments(): Promise<StoredAppointment[]> {
-  try {
-    await fs.mkdir(DATA_DIR, { recursive: true })
-    const content = await fs.readFile(APPOINTMENTS_FILE, "utf-8")
-    const parsed = JSON.parse(content)
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
+type BackendAppointment = {
+  booking_id: string
+  name: string
+  phone: string
+  email: string
+  watch_handle: string
+  watch_title: string
+  watch_image: string
+  watch_price: string
+  appointment_type: string
+  date: string
+  time: string
+  notes: string
+  created_at: string
+  status: StoredAppointment["status"]
 }
 
-async function saveAppointment(appointment: StoredAppointment): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true })
-  const existing = await readAppointments()
-  existing.push(appointment)
-
-  // Atomic write via temp file
-  const tempFile = path.join(DATA_DIR, `appointments.${Date.now()}.${Math.random().toString(36).substring(7)}.tmp`)
-  await fs.writeFile(tempFile, JSON.stringify(existing, null, 2), "utf-8")
-  await fs.rename(tempFile, APPOINTMENTS_FILE)
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[char]!))
 }
 
 export async function POST(request: NextRequest) {
@@ -93,115 +90,33 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid JSON request payload." }, { status: 400 })
     }
 
-    const name = typeof body.name === "string" ? body.name.trim() : ""
-    const phone = typeof body.phone === "string" ? body.phone.trim() : ""
-    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
-    const date = typeof body.date === "string" ? body.date.trim() : ""
-    const time = typeof body.time === "string" ? body.time.trim() : ""
-    const watchHandle = typeof body.watchHandle === "string" ? body.watchHandle.trim() : "general"
-    const watchTitle = typeof body.watchTitle === "string" ? body.watchTitle.trim() : "General Horological Consultation"
-    const watchImage = typeof body.watchImage === "string" ? body.watchImage.trim() : "/assets/editorial-watchmaker.jpg"
-    const watchPrice = typeof body.watchPrice === "string" ? body.watchPrice.trim() : ""
-    const appointmentType = typeof body.appointmentType === "string" ? body.appointmentType.trim() : "video"
-    const notes = typeof body.notes === "string" ? body.notes.trim() : ""
-
-    // 1. Validation: Required fields
-    if (!name || name.length < 2) {
-      return NextResponse.json(
-        { error: "Please provide your full name (minimum 2 characters)." },
-        { status: 400 }
-      )
-    }
-
-    // Pakistani / International phone validation: digits, optional leading +, spaces or hyphens (7-20 chars)
-    const phoneRegex = /^\+?[0-9\s-]{7,20}$/
-    if (!phone || !phoneRegex.test(phone)) {
-      return NextResponse.json(
-        { error: "Please provide a valid phone number (e.g. +92 300 1234567)." },
-        { status: 400 }
-      )
-    }
-
-    // Email validation if provided
-    if (email) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-      if (!emailRegex.test(email)) {
-        return NextResponse.json(
-          { error: "Please provide a valid email address or leave blank." },
-          { status: 400 }
-        )
-      }
-    }
-
-    // Date validation: must be valid ISO date and not in the past
-    if (!date) {
-      return NextResponse.json(
-        { error: "Please select an appointment date." },
-        { status: 400 }
-      )
-    }
-
-    const appointmentDate = new Date(`${date}T00:00:00`)
-    if (isNaN(appointmentDate.getTime())) {
-      return NextResponse.json(
-        { error: "Invalid appointment date format." },
-        { status: 400 }
-      )
-    }
-
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-    if (appointmentDate < today) {
-      return NextResponse.json(
-        { error: "Appointment date cannot be in the past." },
-        { status: 400 }
-      )
-    }
-
-    if (!time) {
-      return NextResponse.json(
-        { error: "Please select an appointment time slot." },
-        { status: 400 }
-      )
-    }
-
-    // 2. Duplicate Detection: Same phone + date + time
-    const existingAppointments = await readAppointments()
-    const isDuplicate = existingAppointments.some(
-      (apt) => apt.phone === phone && apt.date === date && apt.time === time && apt.status !== "canceled"
+    // Only confirm the booking after the backend has committed it to PostgreSQL.
+    const { appointment } = await sdk.client.fetch<{ appointment: BackendAppointment }>(
+      "/store/appointments",
+      { method: "POST", body, cache: "no-store" }
     )
-
-    if (isDuplicate) {
-      return NextResponse.json(
-        { error: "You already have an active appointment scheduled for this date and time slot." },
-        { status: 409 }
-      )
-    }
-
-    // 3. Generate unique Booking Reference
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000)
-    const bookingId = `DC-APT-${randomSuffix}`
-    const createdAt = new Date().toISOString()
-
+    const bookingId = appointment.booking_id
     const appointmentRecord: StoredAppointment = {
       bookingId,
-      name,
-      phone,
-      email,
-      watchHandle,
-      watchTitle,
-      watchImage,
-      watchPrice,
-      appointmentType,
-      date,
-      time,
-      notes,
-      createdAt,
-      status: "confirmed",
+      name: appointment.name,
+      phone: appointment.phone,
+      email: appointment.email,
+      watchHandle: appointment.watch_handle,
+      watchTitle: appointment.watch_title,
+      watchImage: appointment.watch_image,
+      watchPrice: appointment.watch_price,
+      appointmentType: appointment.appointment_type,
+      date: appointment.date,
+      time: appointment.time,
+      notes: appointment.notes,
+      createdAt: appointment.created_at,
+      status: appointment.status,
     }
-
-    // 4. Persist to durable store
-    await saveAppointment(appointmentRecord)
+    const { email, date, time, appointmentType, watchHandle } = appointmentRecord
+    const name = escapeHtml(appointmentRecord.name)
+    const watchTitle = escapeHtml(appointmentRecord.watchTitle)
+    const notes = escapeHtml(appointmentRecord.notes)
+    const phone = escapeHtml(appointmentRecord.phone)
 
     // Diagnostic logging without sensitive personal data
     console.log(
@@ -214,14 +129,14 @@ export async function POST(request: NextRequest) {
       try {
         const resend = new Resend(apiKey)
         const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"
-        const consultationLabel = appointmentType === "video" ? "HD Video Inspection" : "In-Person Showroom Consultation"
+        const consultationLabel = appointmentType === "video" ? "HD Video Inspection" : "Phone Consultation"
         const baseUrl = getBaseURL()
         const storeUrl = `${baseUrl}/pk/store`
 
         await resend.emails.send({
           from: fromEmail,
           to: email,
-          subject: `Appointment Confirmed: ${watchTitle} — Dial Calibre (${bookingId})`,
+          subject: `Appointment Confirmed: ${appointmentRecord.watchTitle} — Dial Calibre (${bookingId})`,
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 24px; border: 2px solid #000000; background-color: #ffffff; color: #000000;">
               ${DIAL_CALIBRE_EMAIL_HEADER}
@@ -298,10 +213,18 @@ export async function POST(request: NextRequest) {
       message: "Appointment scheduled successfully.",
     })
   } catch (error: unknown) {
-    console.error("[Appointments] Booking error:", error)
+    const backendError = error as { status?: number; message?: string }
+    const status = backendError.status
+    if (status === 400 || status === 409 || status === 429) {
+      return NextResponse.json(
+        { error: backendError.message || "Unable to book this appointment." },
+        { status }
+      )
+    }
+    console.error("[Appointments] Booking persistence failed")
     return NextResponse.json(
-      { error: "Internal server error while scheduling appointment." },
-      { status: 500 }
+      { error: "Unable to save your appointment. Please try again shortly." },
+      { status: 503 }
     )
   }
 }

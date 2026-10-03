@@ -126,7 +126,7 @@ const VerifyAccount = () => {
             </p>
             <p className="mt-1.5 break-words text-xs leading-relaxed text-muted-foreground">
               {isVerified
-                ? "Your email address is confirmed and your session is active."
+                ? "Your email address is confirmed. Sign in to access your account."
                 : email
                   ? `Sent to ${email}`
                   : "Click the verification button inside your email."}
@@ -143,7 +143,7 @@ const VerifyAccount = () => {
               href="/account"
               className="inline-flex items-center justify-center bg-foreground px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-background transition hover:bg-signal font-medium"
             >
-              Go to your account
+              Sign in to your account
             </LocalizedClientLink>
           ) : (
             <>
