@@ -101,6 +101,7 @@ export function FeaturedBrandBanner() {
       <div className="container-dc">
         <LocalizedClientLink
           href="/products/breitling-for-bentley-motors-open-heart-replica"
+          prefetch={true}
           className="group relative block overflow-hidden border border-border bg-neutral-950 transition-all duration-500 hover:border-neutral-700 hover:shadow-2xl"
         >
           <div className="relative aspect-[2172/724] w-full overflow-hidden">
@@ -124,6 +125,7 @@ export function RolexFeatureBanner() {
       <div className="container-dc">
         <LocalizedClientLink
           href="/products/rolex-cosmograph-daytona-diamond-dial-two-tone-replica"
+          prefetch={true}
           className="group relative block overflow-hidden border border-border bg-neutral-950 transition-all duration-500 hover:border-neutral-700 hover:shadow-2xl"
         >
           <div className="relative aspect-[2172/724] w-full overflow-hidden">
