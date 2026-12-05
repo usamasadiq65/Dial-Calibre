@@ -53,7 +53,7 @@ const SECTIONS: PageSection[] = [
   {
     heading: "What are your customer support hours?",
     paragraphs: [
-      "Our specialists are available 24/7. You can reach our team around the clock via WhatsApp (+92 319 4843145), telephone (0319 4843145), or email (clients@dialcalibre.com) at any time, day or night."
+      "Our specialists are available 24/7. You can reach our team around the clock via WhatsApp (+92 3194843145), telephone (0319 4843145), or email (orders@dialcalibre.pk) at any time, day or night."
     ]
   },
   {

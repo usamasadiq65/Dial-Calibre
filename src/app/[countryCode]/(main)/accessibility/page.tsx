@@ -31,7 +31,7 @@ const SECTIONS: PageSection[] = [
   {
     heading: "Tell us",
     paragraphs: [
-      "If any part of this site is difficult to use, write to access@dialcalibre.com or reach our client team 24/7 on WhatsApp (+92 300 204 4400) for immediate assistance."
+      "If any part of this site is difficult to use, write to orders@dialcalibre.pk or reach our client team 24/7 on WhatsApp (+92 3194843145) for immediate assistance."
     ]
   }
 ]

@@ -30,7 +30,7 @@ export default async function Home(props: {
   if (!region) {
     return (
       <>
-        <Hero />
+        <Hero countryCode={countryCode} />
         <BrandCarousel />
         <FeaturedBrandBanner />
         <EditorialSplit />
@@ -61,7 +61,7 @@ export default async function Home(props: {
   return (
     <>
       {/* 1. Hero carousel */}
-      <Hero />
+      <Hero countryCode={countryCode} />
 
       {/* 2. Brand logo carousel */}
       <BrandCarousel />

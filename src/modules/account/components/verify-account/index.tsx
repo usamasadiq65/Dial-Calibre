@@ -91,8 +91,8 @@ const VerifyAccount = () => {
       footer={
         <p>
           Need help?{" "}
-          <a href="mailto:care@dialcalibre.com" className="link-underline text-foreground font-medium">
-            care@dialcalibre.com
+          <a href="mailto:orders@dialcalibre.pk" className="link-underline text-foreground font-medium">
+            orders@dialcalibre.pk
           </a>
         </p>
       }

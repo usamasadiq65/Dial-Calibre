@@ -95,10 +95,10 @@ export default function AccountNav({
               Our specialists are available 24/7 for any question about your order or collection.
             </p>
             <a
-              href="mailto:care@dialcalibre.com"
+              href="mailto:orders@dialcalibre.pk"
               className="link-underline mt-4 inline-block text-xs font-bold text-black"
             >
-              care@dialcalibre.com
+              orders@dialcalibre.pk
             </a>
           </div>
         </nav>

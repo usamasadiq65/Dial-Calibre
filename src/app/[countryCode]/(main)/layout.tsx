@@ -10,6 +10,7 @@ import Footer from "@modules/layout/templates/footer"
 import Nav from "@modules/layout/templates/nav"
 import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 import WhatsAppFloatingButton from "@modules/common/components/whatsapp-button"
+import { StoreNavigationProvider } from "@modules/store/components/store-navigation"
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -49,7 +50,7 @@ export default function PageLayout(props: { children: React.ReactNode }) {
       <Suspense fallback={null}>
         <SessionFeatures />
       </Suspense>
-      {props.children}
+      <StoreNavigationProvider>{props.children}</StoreNavigationProvider>
       <Footer />
       <WhatsAppFloatingButton />
     </>

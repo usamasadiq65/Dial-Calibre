@@ -52,7 +52,10 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
       <Text className="mt-2">
         Order date:{" "}
         <span data-testid="order-date">
-          {new Date(order.created_at).toDateString()}
+          {new Intl.DateTimeFormat("en-PK", {
+            dateStyle: "medium",
+            timeZone: "Asia/Karachi",
+          }).format(new Date(order.created_at))}
         </span>
       </Text>
       <div className="flex flex-wrap items-center justify-between gap-4 mt-2">

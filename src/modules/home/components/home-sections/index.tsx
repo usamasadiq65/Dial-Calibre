@@ -100,7 +100,7 @@ export function FeaturedBrandBanner() {
     <section className="pt-2 pb-8 md:py-14 border-b border-border bg-background">
       <div className="container-dc">
         <LocalizedClientLink
-          href="/products/breitling-for-bentley-motors-open-heart-replica"
+          href="/products/breitling-for-bentley-motors-open-heart"
           prefetch={true}
           className="group relative block overflow-hidden border border-border bg-neutral-950 transition-all duration-500 hover:border-neutral-700 hover:shadow-2xl"
         >
@@ -124,7 +124,7 @@ export function RolexFeatureBanner() {
     <section className="pt-3 pb-3 md:py-14 border-b-0 md:border-b border-border bg-background">
       <div className="container-dc">
         <LocalizedClientLink
-          href="/products/rolex-cosmograph-daytona-diamond-dial-two-tone-replica"
+          href="/products/rolex-cosmograph-daytona-diamond-dial-two-tone"
           prefetch={true}
           className="group relative block overflow-hidden border border-border bg-neutral-950 transition-all duration-500 hover:border-neutral-700 hover:shadow-2xl"
         >

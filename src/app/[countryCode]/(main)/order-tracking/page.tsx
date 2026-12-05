@@ -25,7 +25,7 @@ const SECTIONS: PageSection[] = [
   {
     heading: "If something looks wrong",
     paragraphs: [
-      "If tracking has not updated or delivery exceeds 3 to 7 working days, message us directly on WhatsApp (+92 300 204 4400) or email clients@dialcalibre.com with your order reference for immediate resolution."
+      "If tracking has not updated or delivery exceeds 3 to 7 working days, message us directly on WhatsApp (+92 3194843145) or email orders@dialcalibre.pk with your order reference for immediate resolution."
     ]
   }
 ]

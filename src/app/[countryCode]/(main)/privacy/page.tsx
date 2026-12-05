@@ -31,7 +31,7 @@ const SECTIONS: PageSection[] = [
   {
     heading: "Retention and your rights",
     paragraphs: [
-      "Order and transaction records are retained in compliance with local commercial and tax requirements. You may request access, verification, correction, or deletion of your personal contact data at privacy@dialcalibre.com."
+      "Order and transaction records are retained in compliance with local commercial and tax requirements. You may request access, verification, correction, or deletion of your personal contact data at orders@dialcalibre.pk."
     ]
   }
 ]

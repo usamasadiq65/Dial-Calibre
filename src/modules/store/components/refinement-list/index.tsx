@@ -1,7 +1,7 @@
 "use client"
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useMemo, useState } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { SlidersHorizontal, X } from "lucide-react"
 
 import {
@@ -10,6 +10,7 @@ import {
 } from "@lib/util/product-option-filters"
 import OptionsPicker from "./options-picker"
 import SortProducts, { SortOptions } from "./sort-products"
+import { useStoreNavigation } from "@modules/store/components/store-navigation"
 
 type RefinementListProps = {
   sortBy: SortOptions
@@ -23,10 +24,21 @@ const RefinementList = ({
   hideOptionsPicker = false,
   "data-testid": dataTestId,
 }: RefinementListProps) => {
-  const router = useRouter()
+  const { navigate } = useStoreNavigation()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
+  const [optimisticOptionValueIds, setOptimisticOptionValueIds] = useState<
+    string[] | null
+  >(null)
+  const [optimisticSortBy, setOptimisticSortBy] =
+    useState<SortOptions | null>(null)
+  const searchParamsKey = searchParams.toString()
+
+  useEffect(() => {
+    setOptimisticOptionValueIds(null)
+    setOptimisticSortBy(null)
+  }, [searchParamsKey])
 
   const updateQueryParams = useCallback(
     (updater: (params: URLSearchParams) => void) => {
@@ -43,29 +55,39 @@ const RefinementList = ({
         : pathname
 
       if (nextPath !== currentPath) {
-        router.push(nextPath)
+        navigate(nextPath)
       }
     },
-    [pathname, router, searchParams]
+    [navigate, pathname, searchParams]
   )
 
-  const setQueryParams = (name: string, value: string) =>
+  const setQueryParams = (name: string, value: string) => {
+    if (name === "sortBy") {
+      setOptimisticSortBy(value as SortOptions)
+    }
     updateQueryParams((params) => params.set(name, value))
+  }
 
-  const selectedOptionValueIds = useMemo(
+  const urlOptionValueIds = useMemo(
     () => parseOptionValueIds(searchParams),
     [searchParams]
   )
+  const selectedOptionValueIds =
+    optimisticOptionValueIds ?? urlOptionValueIds
+  const selectedSortBy = optimisticSortBy ?? sortBy
 
-  const setOptionValueIds = (valueIds: string[]) =>
+  const setOptionValueIds = (valueIds: string[]) => {
+    setOptimisticOptionValueIds(valueIds)
     updateQueryParams((params) => {
       params.delete(OPTION_VALUE_QUERY_KEY)
       valueIds.forEach((valueId) =>
         params.append(OPTION_VALUE_QUERY_KEY, valueId)
       )
     })
+  }
 
   const clearAllFilters = () => {
+    setOptimisticOptionValueIds([])
     updateQueryParams((params) => {
       params.delete(OPTION_VALUE_QUERY_KEY)
     })
@@ -102,7 +124,7 @@ const RefinementList = ({
         </div>
 
         <SortProducts
-          sortBy={sortBy}
+          sortBy={selectedSortBy}
           setQueryParams={setQueryParams}
           data-testid={dataTestId}
         />
@@ -137,7 +159,7 @@ const RefinementList = ({
             </div>
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
               <SortProducts
-                sortBy={sortBy}
+                sortBy={selectedSortBy}
                 setQueryParams={setQueryParams}
                 data-testid={dataTestId}
               />

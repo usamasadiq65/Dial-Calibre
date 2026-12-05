@@ -106,35 +106,60 @@ export const listProducts = async ({
     })
 }
 
-/** Fetch every catalog page before calculating brand or collection totals. */
+/** Fetch catalog pages in small concurrent batches for local filtering and sorting. */
 export const listAllProducts = async ({
   countryCode,
   queryParams,
-  fresh = true,
+  fresh = false,
 }: {
   countryCode: string
   queryParams?: ProductListQueryParams
   fresh?: boolean
 }): Promise<HttpTypes.StoreProduct[]> => {
-  const products = new Map<string, HttpTypes.StoreProduct>()
-  let pageParam = 1
-  while (true) {
-    const { response, nextPage } = await listProducts({
-      countryCode,
-      pageParam,
-      queryParams: { ...queryParams, offset: (pageParam - 1) * 100, limit: 100 },
-      fresh,
-    })
-    for (const product of response.products) products.set(product.id, product)
-    if (nextPage === null) break
-    pageParam = nextPage
+  const pageSize = 100
+  const concurrentPages = 4
+  const firstPage = await listProducts({
+    countryCode,
+    pageParam: 1,
+    queryParams: { ...queryParams, offset: 0, limit: pageSize },
+    fresh,
+  })
+  const products = new Map(
+    firstPage.response.products.map((product) => [product.id, product])
+  )
+  const totalPages = Math.ceil(firstPage.response.count / pageSize)
+
+  for (let firstBatchPage = 2; firstBatchPage <= totalPages; firstBatchPage += concurrentPages) {
+    const batchPages = Array.from(
+      { length: Math.min(concurrentPages, totalPages - firstBatchPage + 1) },
+      (_, index) => firstBatchPage + index
+    )
+    const responses = await Promise.all(
+      batchPages.map((pageParam) =>
+        listProducts({
+          countryCode,
+          pageParam,
+          queryParams: {
+            ...queryParams,
+            offset: (pageParam - 1) * pageSize,
+            limit: pageSize,
+          },
+          fresh,
+        })
+      )
+    )
+
+    for (const { response } of responses) {
+      for (const product of response.products) products.set(product.id, product)
+    }
   }
+
   return Array.from(products.values())
 }
 
 /**
- * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
- * It will then return the paginated products based on the page and limit parameters.
+ * Paginate straightforward collection/category listings through Medusa.
+ * Listings that need client-side filtering or sorting still load the full result set.
  */
 export const listProductsWithSort = async ({
   page = 1,
@@ -159,6 +184,31 @@ export const listProductsWithSort = async ({
   const optionFilters = Array.from(
     new Set((optionValueIds || []).filter(Boolean))
   )
+
+  const canPaginateAtApi =
+    sortBy === "created_at" &&
+    !q?.trim() &&
+    optionFilters.length === 0 &&
+    Boolean(
+      queryParams?.collection_id?.length || queryParams?.category_id?.length
+    )
+
+  if (canPaginateAtApi) {
+    const pageResult = await listProducts({
+      countryCode,
+      pageParam: page,
+      queryParams: {
+        ...queryParams,
+        limit,
+        order: "-created_at",
+      },
+    })
+
+    return {
+      ...pageResult,
+      queryParams,
+    }
+  }
 
   const watchFacetFilters = optionFilters.filter((f) => f.includes(":"))
   const rawOptionValueIds = optionFilters.filter((f) => !f.includes(":"))

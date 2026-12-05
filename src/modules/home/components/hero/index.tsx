@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -9,24 +10,28 @@ const SLIDES = [
   {
     src: "/images/heroSection-images/rolex.png",
     alt: "Rolex Luxury Watch Campaign",
+    handle: "rolex-cosmograph-daytona-diamond-dial-two-tone",
   },
   {
     src: "/images/heroSection-images/rolex2.png",
     alt: "Rolex Heritage Campaign",
+    handle: "rolex-gold-tone-black-dial-fluted-bezel-part3",
   },
   {
     src: "/images/heroSection-images/Seiko5.png",
     alt: "Seiko 5 Sports Campaign",
+    handle: "seiko-5-blue-dial-24-hour-track-part3",
   },
   {
     src: "/images/heroSection-images/tagheuer-carrera.png",
     alt: "TAG Heuer Carrera Campaign",
+    handle: "tag-heuer-carrera-style-black-three-register-dial-part3",
   },
 ];
 
 const AUTOPLAY_MS = 5200;
 
-const Hero = () => {
+const Hero = ({ countryCode }: { countryCode: string }) => {
   const [emblaRef, embla] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -99,7 +104,11 @@ const Hero = () => {
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex touch-pan-y">
           {SLIDES.map((slide, i) => (
-            <div key={i} className="relative min-w-0 flex-[0_0_100%]">
+            <Link
+              key={slide.handle}
+              href={`/${countryCode}/products/${slide.handle}`}
+              className="relative block min-w-0 flex-[0_0_100%]"
+            >
               <div className="relative w-full aspect-[16/9] sm:aspect-[1920/1008] max-h-[760px] bg-ink">
                 <Image
                   src={slide.src}
@@ -111,7 +120,7 @@ const Hero = () => {
                   sizes="100vw"
                 />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

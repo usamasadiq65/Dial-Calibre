@@ -45,9 +45,11 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                     : `${convertToLocale({
                         amount: payment.amount,
                         currency_code: order.currency_code,
-                      })} paid at ${new Date(
-                        payment.created_at ?? ""
-                      ).toLocaleString()}`}
+                      })} paid at ${new Intl.DateTimeFormat("en-PK", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                        timeZone: "Asia/Karachi",
+                      }).format(new Date(payment.created_at ?? ""))}`}
                 </Text>
               </div>
             </div>

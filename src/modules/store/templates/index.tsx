@@ -4,6 +4,7 @@ import { OptionValueIds } from "@lib/util/product-option-filters"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { StoreResults } from "@modules/store/components/store-navigation"
 
 import PaginatedProducts from "./paginated-products"
 
@@ -67,7 +68,7 @@ const StoreTemplate = ({
           <aside className="w-full lg:w-60 shrink-0">
             <RefinementList sortBy={sort} />
           </aside>
-          <div className="min-w-0 flex-1">
+          <StoreResults className="min-w-0 flex-1">
             <Suspense fallback={<SkeletonProductGrid />}>
               <PaginatedProducts
                 sortBy={sort}
@@ -77,7 +78,7 @@ const StoreTemplate = ({
                 q={q}
               />
             </Suspense>
-          </div>
+          </StoreResults>
         </div>
       </section>
     </div>

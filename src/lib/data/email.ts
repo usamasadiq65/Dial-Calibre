@@ -103,7 +103,7 @@ export async function sendSuspiciousLoginAlertEmail({
     <p style="margin-bottom: 8px;">If you performed this sign-in, no further action is required.</p>
     <p style="color: #fca5a5; font-size: 14px;"><strong>If you did NOT authorize this access:</strong> Your account password may be compromised. We strongly recommend resetting your password immediately.</p>
     <div style="text-align: center; margin-top: 28px; margin-bottom: 12px;">
-      <a href="https://dialcalibre.com/pk/account/forgot-password" class="btn" style="background-color: #ef4444; color: #ffffff;">Reset Password</a>
+      <a href="${process.env.NEXT_PUBLIC_BASE_URL || "https://f-mulbscs-065--dialcalibre-store.us-east.modal.run"}/pk/account/forgot-password" class="btn" style="background-color: #ef4444; color: #ffffff;">Reset Password</a>
     </div>
   `
 
@@ -119,4 +119,3 @@ export async function sendSuspiciousLoginAlertEmail({
     console.error("[sendSuspiciousLoginAlertEmail] Error dispatching security alert:", err)
   })
 }
-

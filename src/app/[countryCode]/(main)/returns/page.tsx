@@ -22,7 +22,7 @@ const SECTIONS: PageSection[] = [
   {
     heading: "Need assistance?",
     paragraphs: [
-      "If you have any pre-purchase questions regarding sizing, condition, or reference details, speak directly with our team on WhatsApp (+92 300 204 4400)."
+      "If you have any pre-purchase questions regarding sizing, condition, or reference details, speak directly with our team on WhatsApp (+92 3194843145)."
     ]
   }
 ]

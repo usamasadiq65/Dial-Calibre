@@ -196,7 +196,7 @@ export async function POST(request: NextRequest) {
                 Questions regarding your consultation? Contact us anytime:
               </p>
               <p style="font-size: 12px; color: #000000; margin: 0; font-weight: 500;">
-                WhatsApp: <strong style="color: #000000; font-weight: 800;">+92 300 204 4400</strong> | Email: <strong style="color: #000000; font-weight: 800;">clients@dialcalibre.com</strong>
+                WhatsApp: <strong style="color: #000000; font-weight: 800;">+92 3194843145</strong> | Email: <strong style="color: #000000; font-weight: 800;">orders@dialcalibre.pk</strong>
               </p>
             </div>
           `,

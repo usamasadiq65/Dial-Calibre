@@ -17,9 +17,9 @@ const SECTIONS: PageSection[] = [
   {
     heading: "How to reach us",
     bullets: [
-      "WhatsApp (24/7 Direct Support) — +92 319 4843145",
-      "Telephone (24/7 Direct Line) — 0319 4843145 / +92 319 4843145",
-      "Email — clients@dialcalibre.com",
+      "WhatsApp (24/7 Direct Support) — +92 3194843145",
+      "Telephone (24/7 Direct Line) — 0319 4843145 / +92 3194843145",
+      "Email — orders@dialcalibre.pk",
       "Online Destination — Direct doorstep Cash on Delivery across Pakistan"
     ]
   },

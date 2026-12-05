@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
     // Cache the result
     searchCache.set(cacheKey, { timestamp: Date.now(), data: payload })
 
-    // Clean up stale cache entries if cache size grows large (> 200 items)
+    // Clean up stale cache entries if cache size grows large (> 200 items).
     if (searchCache.size > 200) {
       const now = Date.now()
       searchCache.forEach((val, key) => {

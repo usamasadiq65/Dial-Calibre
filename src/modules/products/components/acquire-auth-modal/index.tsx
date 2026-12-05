@@ -175,7 +175,7 @@ export default function AcquireAuthModal({
               name="email"
               autoComplete="email"
               required
-              placeholder="client@dialcalibre.com"
+              placeholder="customer@example.com"
             />
 
             <div>
@@ -230,7 +230,7 @@ export default function AcquireAuthModal({
                 type="email"
                 name="email"
                 required
-                placeholder="client@dialcalibre.com"
+                placeholder="customer@example.com"
               />
 
               <AccountField
